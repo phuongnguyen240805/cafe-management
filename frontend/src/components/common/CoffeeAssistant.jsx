@@ -42,9 +42,11 @@ export default function CoffeeAssistant() {
       {messages.map((m,i)=><div key={i} className={m.role==='user'?'assistant-request':'assistant-reply'}><p>{m.role==='user'?'Bạn: ':''}{m.text}</p>{m.products?.map(p=><article className="assistant-product" key={p.id}><h3>{p.name}</h3><p>{p.description}</p><small>{p.reasons.join('; ') || 'Gợi ý từ thông tin menu; hãy xác nhận cách pha với nhân viên.'}</small><div><strong>{formatCurrency(p.price)}</strong><button onClick={()=>{addToCart(p);toast('Vui lòng kiểm tra số lượng trong giỏ hàng.');}}>Thêm vào giỏ</button></div></article>)}</div>)}
       {sending && <p role="status">Dạ, để mình xem menu cho bạn nhé…</p>}</div>
       <button type="button" className="assistant-reset" disabled={sending} onClick={()=>{setMessages([]);setPreferences({});}}>Tư vấn lại từ đầu</button>
-      <small className="assistant-note">Trợ lý dùng kịch bản và quy tắc, chưa phải AI sinh ngôn ngữ. Không xác nhận dị ứng, lượng đường hoặc caffeine. Không tự đặt đơn.</small></div>
+      </div>
       <form onSubmit={e=>{e.preventDefault();submit(input);}}><label className="assistant-sr" htmlFor="coffee-taste">Khẩu vị của bạn</label><input id="coffee-taste" maxLength={300} value={input} onChange={e=>setInput(e.target.value)} placeholder="Ví dụ: thích béo sữa, vị nhẹ…"/><button disabled={!input.trim() || sending}>Gợi ý</button></form>
     </section>}
-    <button className="assistant-launch" onClick={()=>setOpen(!open)} aria-expanded={open} aria-label={open?'Đóng trợ lý chọn cà phê':'Mở trợ lý chọn cà phê'}>☕ {open?'Đóng':'Chọn cà phê'}</button>
+    <button className="assistant-launch" onClick={()=>setOpen(!open)} aria-expanded={open} aria-label={open?'Đóng trợ lý chọn cà phê':'Mở trợ lý chọn cà phê'} title="Trợ lý cà phê">
+      {open ? <span aria-hidden="true">×</span> : <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5V2M13 2h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><rect x="5" y="7" width="22" height="20" rx="8" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="16" r="2" fill="currentColor"/><circle cx="20" cy="16" r="2" fill="currentColor"/><path d="M12 22c2.5 2 5.5 2 8 0M2 14v6M30 14v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>}
+    </button>
   </aside>;
 }
