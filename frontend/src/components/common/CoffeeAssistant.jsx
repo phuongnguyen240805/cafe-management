@@ -41,7 +41,6 @@ export default function CoffeeAssistant() {
       <div className="assistant-conversation" role="log" aria-label="Cuộc trò chuyện tư vấn" aria-live="polite" aria-busy={sending}>
       {messages.map((m,i)=><div key={i} className={m.role==='user'?'assistant-request':'assistant-reply'}><p>{m.role==='user'?'Bạn: ':''}{m.text}</p>{m.products?.map(p=><article className="assistant-product" key={p.id}><h3>{p.name}</h3><p>{p.description}</p><small>{p.reasons.join('; ') || 'Gợi ý từ thông tin menu; hãy xác nhận cách pha với nhân viên.'}</small><div><strong>{formatCurrency(p.price)}</strong><button onClick={()=>{addToCart(p);toast('Vui lòng kiểm tra số lượng trong giỏ hàng.');}}>Thêm vào giỏ</button></div></article>)}</div>)}
       {sending && <p role="status">Dạ, để mình xem menu cho bạn nhé…</p>}</div>
-      <button type="button" className="assistant-reset" disabled={sending} onClick={()=>{setMessages([]);setPreferences({});}}>Tư vấn lại từ đầu</button>
       </div>
       <form onSubmit={e=>{e.preventDefault();submit(input);}}><label className="assistant-sr" htmlFor="coffee-taste">Khẩu vị của bạn</label><input id="coffee-taste" maxLength={300} value={input} onChange={e=>setInput(e.target.value)} placeholder="Ví dụ: thích béo sữa, vị nhẹ…"/><button disabled={!input.trim() || sending}>Gợi ý</button></form>
     </section>}
