@@ -13,8 +13,8 @@
 @media(hover:hover){#root button:not(:disabled):hover{box-shadow:0 5px 16px #71513320}#root .cart-item:hover{box-shadow:0 12px 32px #71513318!important}}
 @media(prefers-reduced-motion:no-preference){
  .page-experience{animation:route-arrive .3s ease-out}
- .experience-reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease!important}
- .experience-reveal.experience-visible,.experience-reveal:focus-within{opacity:1;transform:none}
+ #root .experience-reveal{opacity:0;transform:translateY(24px);animation:none;transition:opacity .65s ease var(--reveal-delay,0ms),transform .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms)!important}
+ #root .experience-reveal.experience-visible,#root .experience-reveal:focus-within{opacity:1;transform:none}
  @keyframes route-arrive{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){.page-experience,.experience-reveal{animation:none!important;opacity:1!important;transform:none!important}#root *,#root *::before,#root *::after{transition:none!important}}

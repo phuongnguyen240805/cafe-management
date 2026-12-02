@@ -7,7 +7,7 @@ const moments = [
   { name: 'Your way to order', title: 'A good cup, on your terms.', text: 'Choose dine-in, pickup or delivery at checkout. Follow your order with its tracking number.', image: 'photo-1495474472287-4d71bcdd2085', alt: 'A freshly prepared cup of coffee' },
   { name: 'Something to share', title: 'Small moments. Better together.', text: 'Explore coffee and treats, build your cart and bring a little warmth to your day.', image: 'photo-1509042239860-f550ce710b93', alt: 'Coffee cups arranged on a cafe table' },
 ];
-const photo = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
+const photo = id => ({ 'photo-1442512595331-e89e73853f31': '/images/coffee-ritual.jpg', 'photo-1495474472287-4d71bcdd2085': '/images/coffee-table.jpg', 'photo-1509042239860-f550ce710b93': '/images/coffee-moment.jpg' }[id]);
 export default function About() {
   const [active, setActive] = useState(0);
   const root = useRef(null);
@@ -53,5 +53,5 @@ export default function About() {
 }
 function StoryImage({src,alt,eager=false}) {
   const [failed,setFailed]=useState(false);
-  return failed ? <div className="story-image-fallback" role="img" aria-label={alt}><span aria-hidden="true">☕</span></div> : <img src={src} alt={alt} loading={eager?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)} />;
+  return failed ? <div className="story-image-fallback" role="img" aria-label={alt}><span aria-hidden="true">☕</span></div> : <img src={src} alt={alt} width={1200} height={900} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':'auto'} decoding="async" onError={()=>setFailed(true)} />;
 }

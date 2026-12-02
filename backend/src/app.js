@@ -13,6 +13,9 @@ const { errorMiddleware } = require('./middleware/errorMiddleware');
 const { authLimiter, apiLimiter } = require('./middleware/rateLimiter');
 
 const app = express();
+if (process.env.LOCAL_REST_URL) {
+  app.use('/uploads', express.static(process.env.UPLOAD_DIR || '/app/uploads', { dotfiles: 'deny', setHeaders(res) { res.setHeader('X-Content-Type-Options', 'nosniff'); } }));
+}
 
 // Gzip compression for faster responses
 app.use(compression());

@@ -222,3 +222,46 @@ cafe-ordering-system/
 │   └── vite.config.js
 └── database.sql
 ```
+
+## Chạy bằng Docker
+
+Yêu cầu Docker Desktop với Linux containers. Dự án vẫn dùng Supabase bên ngoài; Compose không tạo Supabase/PostgreSQL thay thế.
+
+1. Sao chép `backend/.env.example` thành `backend/.env` nếu chưa có. Điền SUPABASE_URL, khóa backend phù hợp và JWT_SECRET ngẫu nhiên. Không commit file .env.
+2. Tạo schema bằng database.sql trên Supabase, áp dụng migration phù hợp và cấu hình storage/policies theo nghiệp vụ.
+3. Tại thư mục gốc chạy:
+
+```powershell
+docker compose up -d --build
+docker compose ps
+docker compose logs --tail=80 backend
+```
+
+Mở http://localhost:8080. Nginx phục vụ React và chuyển /api/ đến backend:5000. Backend không mở cổng trực tiếp ra máy; các URL debug bị chặn tại nginx. Healthcheck backend gọi API sản phẩm nên sẽ báo unhealthy nếu Supabase chưa cấu hình/kết nối được.
+
+```powershell
+# Dừng dịch vụ (không xóa dữ liệu Supabase)
+docker compose down
+# Chạy migration khi đã cung cấp DATABASE_URL trong backend/.env
+# Script chạy tất cả migration theo tên file, không có sổ theo dõi phiên bản:
+# kiểm tra SQL trước, không chạy lại tùy tiện trên dữ liệu thật.
+docker compose run --rm backend npm run migrate
+```
+
+Frontend Docker dùng API cùng origin, không cần frontend/.env. Không đặt secret trong biến VITE_. Cổng 8080 chỉ bind loopback; cấu hình hiện tại dành cho local, không phải triển khai production công khai. Những vấn đề nghiệp vụ/bảo mật đã ghi Issue vẫn cần được sửa trước production.
+
+## Toàn bộ hệ thống chạy local bằng Docker (không cần Supabase cloud)
+
+Cấu hình Compose hiện tại dùng PostgreSQL 17 + PostgREST nội bộ và upload volume local.
+
+```powershell
+node docker/setup-local.cjs
+docker compose up -d --build
+docker compose ps
+```
+
+Mở http://localhost:8080. Đăng nhập bằng username `admin`; mật khẩu là `ADMIN_PASSWORD` trong file `.env` ở thư mục gốc (được tạo ngẫu nhiên, không commit). File `backend/.env` và `frontend/.env` không được dùng bởi stack Docker này.
+
+Database tự tạo schema, seed menu và áp dụng các migration khi volume database trống lần đầu. Bootstrap tạo admin nếu chưa có, không đổi mật khẩu tài khoản đã tồn tại. `docker compose down` giữ database và ảnh upload. Không dùng `down -v` trừ khi muốn xóa toàn bộ dữ liệu local. Khi schema thay đổi sau lần khởi tạo, cần migration có kiểm soát; init SQL không tự chạy lại.
+
+PostgreSQL và PostgREST không publish cổng host; chỉ Express truy cập REST. Ảnh upload lưu trong volume `upload_data`, URL cùng origin `/uploads/`. Hiện ảnh minh chứng theo mô hình cũ có URL công khai: chỉ dùng dữ liệu thử nghiệm, cần cơ chế truy cập riêng trước production. Đây là cấu hình local; không dùng làm hệ thống Internet production khi các Issue bảo mật chưa được xử lý.

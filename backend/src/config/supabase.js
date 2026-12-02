@@ -17,6 +17,14 @@ if (!supabaseServiceKey) {
   console.warn('Warning: SUPABASE_SERVICE_ROLE_KEY not found. Falling back to anon key. RLS may block some server operations.');
 }
 
-const supabase = createClient(supabaseUrl, keyToUse);
+const supabase = process.env.LOCAL_REST_URL
+  ? { from: (table) => createClient('http://local.invalid', 'local-only', {
+      global: { fetch: (url, options = {}) => {
+        const headers = new Headers(options.headers);
+        headers.delete('authorization'); headers.delete('apikey');
+        return fetch(String(url).replace('http://local.invalid/rest/v1', process.env.LOCAL_REST_URL), { ...options, headers });
+      } }
+    }).from(table), storage: require('./localStorage') }
+  : createClient(supabaseUrl, keyToUse);
 
 module.exports = supabase;

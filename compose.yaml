@@ -1,0 +1,84 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: cafe
+      POSTGRES_USER: cafe
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run docker/setup-local.cjs first}
+    volumes:
+      - database_data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database.sql:/seed/database.sql:ro
+      - ./migrations:/seed/migrations:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cafe -d cafe"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  rest:
+    image: postgrest/postgrest:v12.2.12
+    environment:
+      PGRST_DB_URI: postgres://cafe:${POSTGRES_PASSWORD}@db:5432/cafe
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: cafe_api
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  bootstrap:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgres://cafe:${POSTGRES_PASSWORD}@db:5432/cafe
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Run docker/setup-local.cjs first}
+    command: ["node", "bootstrap-admin.js"]
+    depends_on:
+      db:
+        condition: service_healthy
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      LOCAL_REST_URL: http://rest:3000
+      SUPABASE_URL: http://rest:3000
+      SUPABASE_ANON_KEY: local-only
+      JWT_SECRET: ${JWT_SECRET:?Run docker/setup-local.cjs first}
+      UPLOAD_DIR: /app/uploads
+      NODE_ENV: production
+      PORT: 5000
+      ALLOWED_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    volumes:
+      - upload_data:/app/uploads
+    depends_on:
+      rest:
+        condition: service_started
+      bootstrap:
+        condition: service_completed_successfully
+    expose:
+      - "5000"
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/v1/products?limit=1').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  database_data:
+  upload_data:

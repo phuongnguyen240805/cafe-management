@@ -117,7 +117,7 @@ const Cart = () => {
 
       <div className="cart-container">
         <div className="cart-content">
-          <h1>Your Cart</h1>
+          <h2>Your Cart</h2>
         <div className="cart-items">
           {cart.map((item) => {
             const stock = item.stock ?? item.inventory ?? item.quantity_available ?? null;

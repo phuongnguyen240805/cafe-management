@@ -150,7 +150,7 @@ const Checkout = () => {
 
       <div className="checkout-container">
         <div className="checkout-content">
-          <h1>Checkout</h1>
+          <h2>Checkout</h2>
         <form onSubmit={handleCheckout} className="checkout-form">
           <div className="form-group">
             <label>Customer Name</label>

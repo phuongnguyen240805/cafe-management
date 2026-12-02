@@ -7,6 +7,7 @@ import './styles/theme.css'
 import './styles/experience.css'
 import './styles/site.css'
 import './styles/light-glass.css'
+import './styles/ritual.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -1,0 +1,101 @@
+/* A photographic, editorial layer shared by the customer journey. */
+#root { --ritual-green:#586448; }
+#root :is(h1,h2,h3){text-wrap:balance}
+#root :is(a,button,input,summary):focus-visible{outline:2px solid #586448;outline-offset:5px}
+#root :is(button,a,summary){touch-action:manipulation}
+#root .nav-links>a{margin:0}
+#root :is(.cart-content,.checkout-content,.track-content)>h2{font:400 30px Georgia,serif;color:#513720;margin:12px 0 28px}
+#root .empty-cart{min-height:300px}
+#root .ritual-hero{grid-template-columns:1fr 1.04fr;padding:0;gap:0;min-height:550px;overflow:visible;background:#ede3d2;border-radius:28px;margin:32px 0 45px;isolation:isolate}
+#root .ritual-hero .coffee-hero-copy{padding:48px 42px 42px;min-width:0}
+#root .ritual-hero h1{font-size:clamp(42px,5.2vw,72px);margin:24px 0}
+#root .ritual-hero .coffee-hero-actions{gap:20px;margin:28px 0}
+#root .ritual-hero .coffee-primary{padding:16px 22px;gap:22px}
+.ritual-dot{display:inline-block;width:7px;height:7px;background:#687656;border-radius:50%;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 5px #68765612}
+#root .ritual-scroll{font-size:11px;letter-spacing:.1em;color:#806b56;margin-top:34px;margin-bottom:0;display:flex;align-items:center;gap:14px}
+.ritual-scroll span{display:grid;place-items:center;border:1px solid #ae93704d;border-radius:50%;width:30px;height:30px;font-size:16px}
+.ritual-hero-visual{position:relative;margin:0;align-self:stretch;min-width:0;border-radius:12px 28px 28px 12px;isolation:isolate}
+.ritual-hero-visual>img{display:block;width:100%;height:100%;min-height:550px;object-fit:cover;border-radius:inherit;object-position:55% center}
+.ritual-hero-visual::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(0deg,#241a1440,transparent 45%)}
+.ritual-photo-note{position:absolute;bottom:28px;right:26px;font:italic 19px Georgia,serif;color:#fffaf2;z-index:1;text-shadow:0 1px 8px #35261c}
+.ritual-floating-note{position:absolute;left:-26px;bottom:66px;z-index:2;background:#fffaf2f0;padding:23px 27px;border-radius:5px 20px 20px;box-shadow:0 14px 48px #38291e20;backdrop-filter:blur(14px);transform:rotate(-4deg)}
+.ritual-floating-note>span{font-size:9px;letter-spacing:.15em;color:#746253}
+.ritual-floating-note strong{display:block;font:26px Georgia,serif;color:#493527;margin:10px 0}
+.ritual-floating-note i{font-style:normal;font-size:11px;color:#697153}
+.ritual-divider{display:flex;align-items:center;justify-content:space-evenly;gap:18px;border-block:1px solid #cbb89b70;padding:23px 12px;font-size:10px;letter-spacing:.19em;color:#806b56}
+.ritual-divider i{font-size:22px;color:#8c775c;font-style:normal}
+.ritual-discover{margin:64px 0 56px}
+.ritual-section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+#root .ritual-section-heading h2{font:400 clamp(28px,3.2vw,42px)/1.2 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:12px 0 0;color:#493527}
+.ritual-section-heading .coffee-secondary{flex-shrink:0;margin-bottom:5px}
+.ritual-moment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ritual-moment-card{display:block;text-decoration:none;color:#493527;min-width:0;border-radius:18px}
+.ritual-moment-image{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1.2;background:#e6d8c2}
+.ritual-moment-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.ritual-moment-image::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#241a1430,transparent 40%)}
+.ritual-moment-image>span{position:absolute;top:18px;left:18px;font-size:12px;color:white;z-index:1;letter-spacing:.14em}
+.ritual-moment-image>b{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#fffaf2e8;font-size:20px;font-weight:400;transition:transform .3s ease}
+.ritual-moment-card h3{font:400 clamp(22px,2vw,28px) Georgia,serif;letter-spacing:-.025em;margin:21px 0 10px}
+.ritual-moment-card p{color:#786451;font-size:14px;line-height:1.6;margin:0 0 17px}
+.ritual-card-link{font-size:12px;color:#5b654b;display:inline-flex;gap:20px;align-items:center;border-bottom:1px solid #9ba18c;padding-bottom:6px}
+.ritual-menu-note{font:italic 17px Georgia,serif;color:#786451;padding-bottom:3px}
+#root .ritual-product-image{position:relative;width:100%;overflow:hidden;border-radius:12px;background:#ecdfcc}
+#root .ritual-product-image img{display:block;transition:transform .55s ease}
+.ritual-product-image small{position:absolute;bottom:9px;left:9px;padding:5px 8px;background:#fffaf2e8;color:#624126!important;border-radius:5px;font-size:10px}
+#root .product-card .btn-add{min-width:125px;font-size:13px}
+#root .product-card .btn-add.just-added{background:#586448!important;border-color:#586448!important}
+.ritual-invitation{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:#e9e4d6;border-radius:24px;overflow:hidden;margin:64px 0 18px}
+.ritual-invitation>img{display:block;width:100%;height:100%;min-height:380px;object-fit:cover}
+.ritual-invitation>div{padding:44px}
+.ritual-invitation h2{font:400 clamp(30px,3.6vw,46px)/1.2 Georgia,serif;letter-spacing:-.035em;color:#493527;margin:22px 0}
+.ritual-invitation h2 em{font-weight:400;color:#697153}
+.ritual-invitation p:not(.coffee-eyebrow){color:#746253;font-size:14px;line-height:1.8;margin-bottom:24px;max-width:370px}
+.ritual-image-credit{font-size:10px;color:#786451;text-align:right;margin:12px 0 32px}
+.ritual-route-banner{display:grid;grid-template-columns:1.6fr 1fr;min-height:235px;background:#eae0ce;border-radius:24px;overflow:hidden;margin:26px 0 12px}
+.ritual-route-banner>div{padding:34px 40px;align-self:center}
+.ritual-route-banner h1{font:400 clamp(32px,4vw,50px)/1.12 Georgia,serif;letter-spacing:-.04em;color:#493527;margin:18px 0}
+.ritual-route-banner p:last-child{font-size:14px;line-height:1.7;color:#746253;max-width:440px}
+.ritual-route-banner>img{display:block;object-fit:cover;width:100%;height:100%;max-height:300px}
+#root .brule-card{position:relative}
+#root .brule-right::before{content:'';display:block;height:130px;background:linear-gradient(0deg,#39271920,#39271900),url('/images/coffee-ritual.jpg') center 54%/cover;border-radius:14px;margin-bottom:28px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .ritual-moment-card:hover img,.ritual-moment-card:focus-visible img{transform:scale(1.065)}
+ .ritual-moment-card:hover .ritual-moment-image>b{transform:rotate(45deg)}
+ #root .product-card:hover .ritual-product-image img{transform:scale(1.06)}
+ #root .experience-reveal.experience-visible.product-card:hover{transform:translateY(-5px)}
+ .coffee-primary span{display:inline-block;transition:transform .2s ease}.coffee-primary:hover span{transform:translate(3px,-3px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ritual-hero-visual>img{animation:ritual-photo-arrive 1.2s cubic-bezier(.2,.7,.2,1) both}
+ .ritual-floating-note{animation:ritual-note-arrive 1s .35s both,ritual-note-drift 3s 1.35s ease-in-out}
+ .ritual-scroll span{animation:ritual-scroll-hint 1s 1.2s 3}
+ .just-added{animation:ritual-added .35s ease-out}
+ .cart-count{animation:ritual-added .35s ease-out}
+ @keyframes ritual-photo-arrive{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes ritual-note-arrive{from{opacity:0;transform:translateY(18px) rotate(0)}to{opacity:1;transform:translateY(0) rotate(-4deg)}}
+ @keyframes ritual-note-drift{50%{transform:translateY(-9px) rotate(-2deg)}}
+ @keyframes ritual-scroll-hint{50%{transform:translateY(4px)}}
+ @keyframes ritual-added{50%{transform:scale(1.12)}}
+}
+@media(max-width:1000px){#root .ritual-hero .coffee-hero-copy{padding:32px 28px}.ritual-floating-note{left:-12px;padding:18px}.ritual-floating-note strong{font-size:22px}.ritual-invitation>div{padding:32px}.ritual-moment-grid{gap:18px}}
+@media(max-width:700px){
+ #root .nav-links{display:flex;justify-content:space-between;overflow:visible;gap:0}
+ #root .nav-links a{padding:10px 7px;font-size:10px;letter-spacing:.025em;min-height:44px}
+ #root .nav-links .cart-link{padding:10px}
+ #root .ritual-hero{grid-template-columns:1fr;margin-top:20px;border-radius:22px;min-height:0}
+ #root .ritual-hero .coffee-hero-copy{padding:30px 24px 26px}
+ #root .ritual-hero h1{font-size:clamp(42px,10vw,62px)}
+ #root .ritual-scroll{display:none}
+ .ritual-hero-visual{border-radius:0 0 22px 22px}
+ .ritual-hero-visual>img{min-height:0;height:340px;object-position:center}
+ .ritual-floating-note{left:18px;bottom:28px;padding:17px 20px}.ritual-floating-note strong{font-size:23px}
+ .ritual-photo-note{bottom:12px;font-size:14px;right:18px}
+ .ritual-divider{gap:9px;letter-spacing:.1em;font-size:8px;padding:18px 4px}.ritual-divider i{font-size:16px}
+ .ritual-discover{margin:40px 0 28px}.ritual-section-heading{align-items:start;flex-direction:column;gap:16px}
+ .ritual-moment-grid{grid-template-columns:1fr;gap:28px}.ritual-moment-image{aspect-ratio:1.6}.ritual-moment-card h3{margin-top:16px}
+ .ritual-invitation{grid-template-columns:1fr;margin-top:38px}.ritual-invitation>img{height:240px;min-height:0}.ritual-invitation>div{padding:28px}
+ .ritual-route-banner{grid-template-columns:1fr .45fr;min-height:230px;border-radius:20px}.ritual-route-banner>div{padding:24px}.ritual-route-banner h1{font-size:32px}.ritual-route-banner>img{max-height:none}
+ .ritual-route-banner .coffee-eyebrow{font-size:9px!important;letter-spacing:.13em}.ritual-menu-note{display:none}
+}
+@media(max-width:380px){#root .nav-links a{font-size:9px;padding-inline:5px}#root .nav-links .cart-link{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){#root *,#root *::before,#root *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#root .experience-reveal{opacity:1;transform:none}}

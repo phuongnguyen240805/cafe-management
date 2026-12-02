@@ -124,7 +124,7 @@ const TrackOrder = () => {
 
       <div className="track-order">
         <div className="track-content">
-          <h1>Track Order</h1>
+          <h2>Track Order</h2>
       {!orderNumber && (
         <form onSubmit={handleLookup} style={{marginBottom:12}}>
           <input placeholder="Enter order number" value={input} onChange={(e)=>setInput(e.target.value)} />

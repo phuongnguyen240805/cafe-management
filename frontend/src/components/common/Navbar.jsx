@@ -7,6 +7,7 @@ import { FaShoppingCart, FaUser, FaSignOutAlt } from 'react-icons/fa';
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const { cart } = useContext(CartContext);
+  const cartQuantity = cart.reduce((total, item) => total + item.quantity, 0);
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -217,9 +218,9 @@ const Navbar = () => {
             <>
               <NavLink to="/menu">Menu</NavLink>
               <NavLink to="/about">About Us</NavLink>
-              <NavLink to="/cart" className="cart-link" aria-label={`Shopping cart, ${cart.length} items`}>
+              <NavLink to="/cart" className="cart-link" aria-label={`Shopping cart, ${cartQuantity} items`}>
                 <FaShoppingCart />
-                {cart.length > 0 && <span className="cart-count">{cart.length}</span>}
+                {cartQuantity > 0 && <span key={cartQuantity} className="cart-count">{cartQuantity}</span>}
               </NavLink>
               <NavLink to="/track">Track Order</NavLink>
             </>

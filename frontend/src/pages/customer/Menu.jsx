@@ -4,10 +4,14 @@ import API from '../../services/api';
 import { CartContext } from '../../context/CartContext';
 import toast from 'react-hot-toast';
 import formatCurrencyPHP from '../../utils/currency';
+import CafeImage from '../../components/common/CafeImage';
 
-const Menu = () => {
+const Menu = ({ embedded = false }) => {
   const { addToCart } = useContext(CartContext);
   const [search, setSearch] = useState('');
+  const [addedId, setAddedId] = useState(null);
+  const feedbackTimer = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(feedbackTimer.current), []);
 
   const { data: products = [], isLoading, error, refetch } = useQuery({
     queryKey: ['products'],
@@ -23,6 +27,9 @@ const Menu = () => {
   const handleAddToCart = (product) => {
     const added = addToCart(product);
     if (added) {
+      setAddedId(product.id);
+      clearTimeout(feedbackTimer.current);
+      feedbackTimer.current = setTimeout(() => setAddedId(null), 1600);
       toast.success(`${product.name} added to cart`);
     } else {
       toast.error(`${product.name} is out of stock or reached maximum quantity`);
@@ -32,7 +39,7 @@ const Menu = () => {
   if (isLoading) {
     return (
       <div className="menu-container">
-        <h1>Our Menu</h1>
+        <h2>Our Menu</h2>
         <p role="status">Preparing the menu…</p>
         <div className="product-grid" aria-hidden="true">{[1,2,3].map(n => <div key={n} className="menu-skeleton" />)}</div>
       </div>
@@ -156,7 +163,7 @@ const Menu = () => {
 
       <div className="menu-container">
         <div className="menu-content">
-          <h1>Our Menu</h1>
+          <div className="ritual-section-heading"><div><p className="coffee-eyebrow">FIND YOUR FAVORITE</p><h2>{embedded ? 'A cup of something good.' : 'Our Menu'}</h2></div><span className="ritual-menu-note">Your next little pleasure ↓</span></div>
         <div className="menu-tools"><input type="search" aria-label="Search menu" placeholder="Find your favorite coffee or treat…" value={search} onChange={e => setSearch(e.target.value)} /><p role="status">{visibleProducts.length} items</p></div>
         {error ? <div className="menu-feedback" role="alert"><p>We couldn't load the menu. Please try again.</p><button className="btn-primary" onClick={() => refetch()}>Try again</button></div> : visibleProducts.length === 0 ? <div className="menu-feedback"><p>{search ? 'No matches. Try another name.' : 'The menu is being prepared. Please check back soon.'}</p>{search && <button className="btn-primary" onClick={() => setSearch('')}>Clear search</button>}</div> : null}
         <div className="product-grid">
@@ -165,7 +172,7 @@ const Menu = () => {
             const outOfStock = stock != null ? stock <= 0 : product.status === 'out_of_stock';
             return (
               <div key={product.id} className="product-card">
-                <img src={product.image_url || 'https://via.placeholder.com/150'} alt={product.name} loading="lazy" />
+                <div className="ritual-product-image"><CafeImage src={product.image_url} alt={product.image_url ? product.name : `Illustrative coffee image; photo unavailable for ${product.name}`} />{!product.image_url && <small>Illustrative image</small>}</div>
                 <h3>{product.name}</h3>
                 <p>{product.description}</p>
                 <div style={{ fontSize: 13, color: 'rgba(232,201,122,0.6)', marginBottom: 6 }}>
@@ -175,10 +182,11 @@ const Menu = () => {
                   <span className="price">{formatCurrencyPHP(product.price)}</span>
                   <button 
                     onClick={() => handleAddToCart(product)}
-                    className="btn-add"
+                    className={`btn-add${addedId === product.id ? ' just-added' : ''}`}
+                    aria-label={`${outOfStock ? 'Out of stock:' : addedId === product.id ? 'Added:' : 'Add to cart:'} ${product.name}`}
                     disabled={outOfStock}
                   >
-                    {outOfStock ? 'Out of Stock' : 'Add to Cart'}
+                    {outOfStock ? 'Out of Stock' : addedId === product.id ? '✓ Added' : '+ Add to Cart'}
                   </button>
                 </div>
               </div>

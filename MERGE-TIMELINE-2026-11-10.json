@@ -1,0 +1,175 @@
+{
+  "base": "8417fa3c844c5becba9f0821bfda137d03a3d5dc",
+  "oldHead": "ade89bf848f437a0979364a9b966bd9a06bb00d6",
+  "newHead": "614c18f8af7de9694f8725a70aa9efd5348f9d38",
+  "records": [
+    {
+      "old": "71c9ea2f1e27cb20094cb698c8354f93a8fcffbd",
+      "next": "71c9ea2f1e27cb20094cb698c8354f93a8fcffbd",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "build(vercel): define frontend build and output settings"
+    },
+    {
+      "old": "7e04635d7ce985d9a09f36cad55b36ef91dc962e",
+      "next": "0d42393c47a379359013888abba66965db42e3e0",
+      "isMerge": true,
+      "assignedDate": "2026-11-09T11:42:00+07:00",
+      "subject": "Merge pull request #1 from phuongnguyen240805/build/phuong-vercel-frontend"
+    },
+    {
+      "old": "a79b94946ad43d806565873d00bba8adff05115a",
+      "next": "7a4d34b01cbbb18346b92720964728cbff67a980",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(vercel): install dependencies with npm install"
+    },
+    {
+      "old": "d951d7eb3e4124984a9e25c151b8c529a576b5e8",
+      "next": "f90fc92e7baba101a74e51533f7681bfdd6dbf9f",
+      "isMerge": true,
+      "assignedDate": "2026-11-09T13:06:00+07:00",
+      "subject": "Merge pull request #2 from phuongnguyen240805/fix/dangy-vercel-install"
+    },
+    {
+      "old": "e6f7d13228ea645b2939448a0e519da2981c7e92",
+      "next": "e335a3f2e665ea4a51416ea6162febe6c15f2ad3",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(vercel): run install and build in the frontend directory"
+    },
+    {
+      "old": "e3b5f5d441ccfb805dc2ff7b12873b13fdd306a4",
+      "next": "237efe25d13d18144522e714601e0beda752a526",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(cors): permit frontend origin and preflight requests"
+    },
+    {
+      "old": "c6636cf984a9e663158cb13c7e9d442f79a5abbc",
+      "next": "fa57af088e7d9fab5895fda0e43af0fd0b9cec59",
+      "isMerge": true,
+      "assignedDate": "2026-11-09T15:18:00+07:00",
+      "subject": "Merge pull request #3 from phuongnguyen240805/fix/vyle-deployment-config"
+    },
+    {
+      "old": "fc62b4353ed640784b42439055e11580b6ca8457",
+      "next": "4ac14b45e01b23cecf55af5cb18b4031bc0bb6cb",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(api): rewrite API version paths before mounting routes"
+    },
+    {
+      "old": "1124f81dbe7cd9c802bcd0dcdfc911379390a9f1",
+      "next": "65452fb973595cd39d50b7767ca69472a23166c6",
+      "isMerge": true,
+      "assignedDate": "2026-11-09T17:02:00+07:00",
+      "subject": "Merge pull request #4 from phuongnguyen240805/fix/phuong-api-rewrite"
+    },
+    {
+      "old": "32dec7ddcbf9c75e038cf67aa7d2d5e8b7821b2e",
+      "next": "6d3f9276a4fc32ffc13fd0986d95c6307cc3c731",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(routes): remove wildcard OPTIONS handler that breaks path parsing"
+    },
+    {
+      "old": "8ff7f8300115c87f566efc2c39dbc4c331cf01db",
+      "next": "e7d240083503cb0d5384e6c74075a3d89b1d4cc4",
+      "isMerge": true,
+      "assignedDate": "2026-11-09T19:15:00+07:00",
+      "subject": "Merge pull request #5 from phuongnguyen240805/fix/dangy-options-handler"
+    },
+    {
+      "old": "139c42523ab02632eff83f1d5f3c8dfb7d8c76fa",
+      "next": "ef4fb86621e7d054218fdcf1772e7fda48da9b72",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(products): expose compatible product API route"
+    },
+    {
+      "old": "d7fdf093b370ce9ed486baa413d27d5a0d55298f",
+      "next": "407334b40203cf8369398da8c7632e48d31bd7d5",
+      "isMerge": true,
+      "assignedDate": "2026-11-09T21:08:00+07:00",
+      "subject": "Merge pull request #6 from phuongnguyen240805/fix/phuong-product-route"
+    },
+    {
+      "old": "45808cd3af752cc2743264ea812600bb2cf652f0",
+      "next": "177f54ba0cc1d1fb61806e75ea4fd57c1df19611",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(products): register compatibility route before API rewrite"
+    },
+    {
+      "old": "8ba2a9a651fb8772d603ee9b772767bda678c8fc",
+      "next": "a2ea4c9e5dca82834248079d0b5ee404c2de9e81",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(routes): mount product endpoint ahead of version rewriting"
+    },
+    {
+      "old": "7a1cc87dde17aee1f09bad1f9dea90104edb2dd2",
+      "next": "97c8b08a78b02762f0a349043dbdf8cb02efe1ee",
+      "isMerge": true,
+      "assignedDate": "2026-11-10T10:03:00+07:00",
+      "subject": "Merge pull request #7 from phuongnguyen240805/fix/vyle-product-routing"
+    },
+    {
+      "old": "88b3cae463a238061a53e7566da61d62c7bffd52",
+      "next": "984571b761a341d1717e89b0992ce84b88e875dd",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "chore(debug): add API ping endpoint for connectivity checks"
+    },
+    {
+      "old": "d7855b6cc0410ad0ee18e16dfe698db1f5caffda",
+      "next": "1737659888d82649e052295066bbf7da197f7a89",
+      "isMerge": true,
+      "assignedDate": "2026-11-10T12:24:00+07:00",
+      "subject": "Merge pull request #8 from phuongnguyen240805/chore/dangy-api-ping"
+    },
+    {
+      "old": "bb90923fa6b9c67bbdc3d6cdee4520b05d3ae5e6",
+      "next": "396faac3f9ec7ec38f3a28d0b56aa9665cc7b07a",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(api): avoid rewriting paths that already include v1"
+    },
+    {
+      "old": "aa63869dd7c07f30290d0ca93f12e163295fd4f5",
+      "next": "45c4dacdca4c1c4632cc70a0db6d71f623d557df",
+      "isMerge": true,
+      "assignedDate": "2026-11-10T15:07:00+07:00",
+      "subject": "Merge pull request #9 from phuongnguyen240805/fix/phuong-api-version-path"
+    },
+    {
+      "old": "ff8acbf34b460963bf990a948bfed37a1f55fdc6",
+      "next": "ca1eb305400bccd756f9eb1afc2b2f0977f13e0e",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "fix(auth): expose compatible authentication API route"
+    },
+    {
+      "old": "7e14d28418f6288f727a159f5625d60e5f9ea478",
+      "next": "f2bd77d5c771ba0afff5bfa0e9f3be3b7c465ae5",
+      "isMerge": true,
+      "assignedDate": "2026-11-10T18:18:00+07:00",
+      "subject": "Merge pull request #10 from phuongnguyen240805/fix/dangy-auth-route"
+    },
+    {
+      "old": "8698b896c8cd52d538e1b2028cd27506ca97d29b",
+      "next": "bd5f554708f520fa09365357a3cb6aa97d1eeb5d",
+      "isMerge": false,
+      "assignedDate": null,
+      "subject": "refactor(api): remove temporary routes and retain canonical version rewrite"
+    },
+    {
+      "old": "ade89bf848f437a0979364a9b966bd9a06bb00d6",
+      "next": "614c18f8af7de9694f8725a70aa9efd5348f9d38",
+      "isMerge": true,
+      "assignedDate": "2026-11-10T21:36:00+07:00",
+      "subject": "Merge pull request #11 from phuongnguyen240805/refactor/vyle-api-cleanup"
+    }
+  ]
+}

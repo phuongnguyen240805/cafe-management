@@ -1,0 +1,586 @@
+{
+  "base": "614c18f8af7de9694f8725a70aa9efd5348f9d38",
+  "expectedMain": "0225ad46f7a289c8ba96e7b9ed63620f5892ca91",
+  "groups": [
+    {
+      "owner": "DangY",
+      "branch": "fix/dangy-auth-route",
+      "items": [
+        {
+          "number": 21,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "7a23a230df8ab7723694e5510a1bfe293e5c57dd",
+          "title": "fix(frontend): use versioned API base and honor VITE_API_URL",
+          "date": "2026-11-10T21:55:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        },
+        {
+          "number": 22,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "c73544ca9816dd7d7627c0fd2d367c9165b46973",
+          "title": "chore(debug): mount operational checks under the versioned API",
+          "date": "2026-11-10T22:20:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        }
+      ],
+      "mergeDate": "2026-11-10T22:45:00+07:00"
+    },
+    {
+      "owner": "VyLe",
+      "branch": "fix/vyle-deployment-config",
+      "items": [
+        {
+          "number": 23,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "e9697808ea33e1858aeaf23e2fdcdd9510fa0dfc",
+          "title": "fix(vercel): route SPA navigation to index.html",
+          "date": "2026-11-10T23:06:00+07:00",
+          "branch": "fix/vyle-deployment-config"
+        }
+      ],
+      "mergeDate": "2026-11-10T23:32:00+07:00"
+    },
+    {
+      "owner": "DangY",
+      "branch": "fix/dangy-auth-route",
+      "items": [
+        {
+          "number": 24,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "48a5f57e83c77defaf5e7fb83a440f1498f35826",
+          "title": "fix(orders): read order records from paginated response data",
+          "date": "2026-11-11T00:05:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        }
+      ],
+      "mergeDate": "2026-11-11T00:31:00+07:00"
+    },
+    {
+      "owner": "Phuong Nguyen",
+      "branch": "fix/phuong-api-rewrite",
+      "items": [
+        {
+          "number": 25,
+          "owner": "Phuong Nguyen",
+          "email": "phuongnguyen240805@gmail.com",
+          "source": "f80798e27d9aa1b6b24ceba4622a3c009d52d6d8",
+          "title": "fix(vercel): correct deployment routing",
+          "date": "2026-11-11T06:12:00+07:00",
+          "branch": "fix/phuong-api-rewrite"
+        }
+      ],
+      "mergeDate": "2026-11-11T06:39:00+07:00"
+    },
+    {
+      "owner": "VyLe",
+      "branch": "fix/vyle-deployment-config",
+      "items": [
+        {
+          "number": 26,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "a36a229838c7ebd295a228c09b408a6e9a172dd9",
+          "title": "fix(orders): parse item arrays to prevent bad requests",
+          "date": "2026-11-11T07:05:00+07:00",
+          "branch": "fix/vyle-deployment-config"
+        }
+      ],
+      "mergeDate": "2026-11-11T07:31:00+07:00"
+    },
+    {
+      "owner": "DangY",
+      "branch": "fix/dangy-auth-route",
+      "items": [
+        {
+          "number": 27,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "ba3daa5275ce2ccf9bc3eaabb29045c6f689cdab",
+          "title": "fix(reports): refresh sales totals and correct order counts",
+          "date": "2026-11-11T08:04:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        }
+      ],
+      "mergeDate": "2026-11-11T08:28:00+07:00"
+    },
+    {
+      "owner": "VyLe",
+      "branch": "fix/vyle-deployment-config",
+      "items": [
+        {
+          "number": 28,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "9791ef1231dca0448e8f7b68a6080f04d9fa7b3f",
+          "title": "fix(products): correct product status validation",
+          "date": "2026-11-11T09:01:00+07:00",
+          "branch": "fix/vyle-deployment-config"
+        }
+      ],
+      "mergeDate": "2026-11-11T09:25:00+07:00"
+    },
+    {
+      "owner": "Phuong Nguyen",
+      "branch": "fix/phuong-api-rewrite",
+      "items": [
+        {
+          "number": 29,
+          "owner": "Phuong Nguyen",
+          "email": "phuongnguyen240805@gmail.com",
+          "source": "1ca77f2c192e41b79d861d65cdc78096f6036682",
+          "title": "style(customer): improve responsive pages and login layout",
+          "date": "2026-11-11T10:03:00+07:00",
+          "branch": "fix/phuong-api-rewrite"
+        }
+      ],
+      "mergeDate": "2026-11-11T10:29:00+07:00"
+    },
+    {
+      "owner": "VyLe",
+      "branch": "fix/vyle-deployment-config",
+      "items": [
+        {
+          "number": 30,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "6a99c0b69cacf749c230c27c04d0e8e3253eb239",
+          "title": "fix(ui): correct login autofill and responsive admin and staff dashboards",
+          "date": "2026-11-11T11:02:00+07:00",
+          "branch": "fix/vyle-deployment-config"
+        }
+      ],
+      "mergeDate": "2026-11-11T11:31:00+07:00"
+    },
+    {
+      "owner": "DangY",
+      "branch": "fix/dangy-auth-route",
+      "items": [
+        {
+          "number": 31,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "9179d1ed18a221996acc48e0c71a6d209e886e44",
+          "title": "fix(styles): restore table text visibility and dark autofill colors",
+          "date": "2026-11-11T12:18:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        }
+      ],
+      "mergeDate": "2026-11-11T12:47:00+07:00"
+    },
+    {
+      "owner": "Phuong Nguyen",
+      "branch": "fix/phuong-api-rewrite",
+      "items": [
+        {
+          "number": 32,
+          "owner": "Phuong Nguyen",
+          "email": "phuongnguyen240805@gmail.com",
+          "source": "21c75a7b9a6a2f15e3ca6208ce279fee8b2dc9cf",
+          "title": "fix(login): adjust mobile spacing and rounded input styles",
+          "date": "2026-11-11T13:54:00+07:00",
+          "branch": "fix/phuong-api-rewrite"
+        }
+      ],
+      "mergeDate": "2026-11-11T14:28:00+07:00"
+    }
+  ],
+  "completed": [
+    {
+      "index": 0,
+      "owner": "DangY",
+      "branch": "fix/dangy-auth-route",
+      "items": [
+        {
+          "number": 21,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "7a23a230df8ab7723694e5510a1bfe293e5c57dd",
+          "title": "fix(frontend): use versioned API base and honor VITE_API_URL",
+          "date": "2026-11-10T21:55:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        },
+        {
+          "number": 22,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "c73544ca9816dd7d7627c0fd2d367c9165b46973",
+          "title": "chore(debug): mount operational checks under the versioned API",
+          "date": "2026-11-10T22:20:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        }
+      ],
+      "mergeDate": "2026-11-10T22:45:00+07:00",
+      "head": "9e4ff2a89cef854e5a88e8f2f2b1111eb421b419",
+      "oldBranch": "ff8acbf34b460963bf990a948bfed37a1f55fdc6",
+      "commits": [
+        {
+          "number": 21,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "7a23a230df8ab7723694e5510a1bfe293e5c57dd",
+          "title": "fix(frontend): use versioned API base and honor VITE_API_URL",
+          "date": "2026-11-10T21:55:00+07:00",
+          "branch": "fix/dangy-auth-route",
+          "commit": "bbe12d268b5bc574b9214efaf51a23d84aaeff18"
+        },
+        {
+          "number": 22,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "c73544ca9816dd7d7627c0fd2d367c9165b46973",
+          "title": "chore(debug): mount operational checks under the versioned API",
+          "date": "2026-11-10T22:20:00+07:00",
+          "branch": "fix/dangy-auth-route",
+          "commit": "9e4ff2a89cef854e5a88e8f2f2b1111eb421b419"
+        }
+      ],
+      "pr": 12,
+      "actualMerge": "9d7a1ad1d3f8ef257f331bb240dcfb0226e31d94",
+      "merge": "e184495a4ae6724caa972e808e70d117f550c3f5"
+    },
+    {
+      "index": 1,
+      "owner": "VyLe",
+      "branch": "fix/vyle-deployment-config",
+      "items": [
+        {
+          "number": 23,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "e9697808ea33e1858aeaf23e2fdcdd9510fa0dfc",
+          "title": "fix(vercel): route SPA navigation to index.html",
+          "date": "2026-11-10T23:06:00+07:00",
+          "branch": "fix/vyle-deployment-config"
+        }
+      ],
+      "mergeDate": "2026-11-10T23:32:00+07:00",
+      "head": "f5208717033c17d0ebc910c78c8b1444cc27aaaa",
+      "oldBranch": "e3b5f5d441ccfb805dc2ff7b12873b13fdd306a4",
+      "commits": [
+        {
+          "number": 23,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "e9697808ea33e1858aeaf23e2fdcdd9510fa0dfc",
+          "title": "fix(vercel): route SPA navigation to index.html",
+          "date": "2026-11-10T23:06:00+07:00",
+          "branch": "fix/vyle-deployment-config",
+          "commit": "f5208717033c17d0ebc910c78c8b1444cc27aaaa"
+        }
+      ],
+      "pr": 13,
+      "actualMerge": "b8c536e37356bff9de63ba3ae31afaa95e7c5872",
+      "merge": "15683169c2fc827420207e11c24a8a40fbf9db41"
+    },
+    {
+      "index": 2,
+      "owner": "DangY",
+      "branch": "fix/dangy-auth-route",
+      "items": [
+        {
+          "number": 24,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "48a5f57e83c77defaf5e7fb83a440f1498f35826",
+          "title": "fix(orders): read order records from paginated response data",
+          "date": "2026-11-11T00:05:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        }
+      ],
+      "mergeDate": "2026-11-11T00:31:00+07:00",
+      "head": "99332d01682e4139df0d464ea5f33ab88736a8e3",
+      "oldBranch": "9e4ff2a89cef854e5a88e8f2f2b1111eb421b419",
+      "commits": [
+        {
+          "number": 24,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "48a5f57e83c77defaf5e7fb83a440f1498f35826",
+          "title": "fix(orders): read order records from paginated response data",
+          "date": "2026-11-11T00:05:00+07:00",
+          "branch": "fix/dangy-auth-route",
+          "commit": "99332d01682e4139df0d464ea5f33ab88736a8e3"
+        }
+      ],
+      "pr": 14,
+      "actualMerge": "f9c60b37e96d392bc52c2f0d91251abbde4d4e1f",
+      "merge": "0629c4f5d6c80fe4567d22de3961c9ced52f7478"
+    },
+    {
+      "index": 3,
+      "owner": "Phuong Nguyen",
+      "branch": "fix/phuong-api-rewrite",
+      "items": [
+        {
+          "number": 25,
+          "owner": "Phuong Nguyen",
+          "email": "phuongnguyen240805@gmail.com",
+          "source": "f80798e27d9aa1b6b24ceba4622a3c009d52d6d8",
+          "title": "fix(vercel): correct deployment routing",
+          "date": "2026-11-11T06:12:00+07:00",
+          "branch": "fix/phuong-api-rewrite"
+        }
+      ],
+      "mergeDate": "2026-11-11T06:39:00+07:00",
+      "head": "ed8286b946c33609b5813dcf21383d1c10c98dac",
+      "oldBranch": "fc62b4353ed640784b42439055e11580b6ca8457",
+      "commits": [
+        {
+          "number": 25,
+          "owner": "Phuong Nguyen",
+          "email": "phuongnguyen240805@gmail.com",
+          "source": "f80798e27d9aa1b6b24ceba4622a3c009d52d6d8",
+          "title": "fix(vercel): correct deployment routing",
+          "date": "2026-11-11T06:12:00+07:00",
+          "branch": "fix/phuong-api-rewrite",
+          "commit": "ed8286b946c33609b5813dcf21383d1c10c98dac"
+        }
+      ],
+      "pr": 15,
+      "actualMerge": "10853bd507f4d97aa0677dfc4305c30307b40770",
+      "merge": "bd1362c91f035bf7829e145c769fce929146256e"
+    },
+    {
+      "index": 4,
+      "owner": "VyLe",
+      "branch": "fix/vyle-deployment-config",
+      "items": [
+        {
+          "number": 26,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "a36a229838c7ebd295a228c09b408a6e9a172dd9",
+          "title": "fix(orders): parse item arrays to prevent bad requests",
+          "date": "2026-11-11T07:05:00+07:00",
+          "branch": "fix/vyle-deployment-config"
+        }
+      ],
+      "mergeDate": "2026-11-11T07:31:00+07:00",
+      "head": "0137746494a6f080235673b4ad02be3d3b4a6a98",
+      "oldBranch": "f5208717033c17d0ebc910c78c8b1444cc27aaaa",
+      "commits": [
+        {
+          "number": 26,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "a36a229838c7ebd295a228c09b408a6e9a172dd9",
+          "title": "fix(orders): parse item arrays to prevent bad requests",
+          "date": "2026-11-11T07:05:00+07:00",
+          "branch": "fix/vyle-deployment-config",
+          "commit": "0137746494a6f080235673b4ad02be3d3b4a6a98"
+        }
+      ],
+      "pr": 16,
+      "actualMerge": "216ac495f4d9931bd3e0e2523c527a8f3e31767c",
+      "merge": "5f502bf5507c151fe2fb63080910a96603bcf91d"
+    },
+    {
+      "index": 5,
+      "owner": "DangY",
+      "branch": "fix/dangy-auth-route",
+      "items": [
+        {
+          "number": 27,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "ba3daa5275ce2ccf9bc3eaabb29045c6f689cdab",
+          "title": "fix(reports): refresh sales totals and correct order counts",
+          "date": "2026-11-11T08:04:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        }
+      ],
+      "mergeDate": "2026-11-11T08:28:00+07:00",
+      "head": "19c832b92cf44946ab51308fbf59f418e7acae02",
+      "oldBranch": "99332d01682e4139df0d464ea5f33ab88736a8e3",
+      "commits": [
+        {
+          "number": 27,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "ba3daa5275ce2ccf9bc3eaabb29045c6f689cdab",
+          "title": "fix(reports): refresh sales totals and correct order counts",
+          "date": "2026-11-11T08:04:00+07:00",
+          "branch": "fix/dangy-auth-route",
+          "commit": "19c832b92cf44946ab51308fbf59f418e7acae02"
+        }
+      ],
+      "pr": 17,
+      "actualMerge": "63b4ab928abaf5e1f7ab07876d4b8b4c34d4d012",
+      "merge": "343e49f535ec7a805ebefac27d7589523a10a2a3"
+    },
+    {
+      "index": 6,
+      "owner": "VyLe",
+      "branch": "fix/vyle-deployment-config",
+      "items": [
+        {
+          "number": 28,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "9791ef1231dca0448e8f7b68a6080f04d9fa7b3f",
+          "title": "fix(products): correct product status validation",
+          "date": "2026-11-11T09:01:00+07:00",
+          "branch": "fix/vyle-deployment-config"
+        }
+      ],
+      "mergeDate": "2026-11-11T09:25:00+07:00",
+      "head": "f0c51085310dafaf93d2243e869f53c1521e50b4",
+      "oldBranch": "0137746494a6f080235673b4ad02be3d3b4a6a98",
+      "commits": [
+        {
+          "number": 28,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "9791ef1231dca0448e8f7b68a6080f04d9fa7b3f",
+          "title": "fix(products): correct product status validation",
+          "date": "2026-11-11T09:01:00+07:00",
+          "branch": "fix/vyle-deployment-config",
+          "commit": "f0c51085310dafaf93d2243e869f53c1521e50b4"
+        }
+      ],
+      "pr": 18,
+      "actualMerge": "ecb76adb509eecdc6dcfd35fafc907183f71af38",
+      "merge": "ce896b11e0be11305bff9d1e06326655fe2908fe"
+    },
+    {
+      "index": 7,
+      "owner": "Phuong Nguyen",
+      "branch": "fix/phuong-api-rewrite",
+      "items": [
+        {
+          "number": 29,
+          "owner": "Phuong Nguyen",
+          "email": "phuongnguyen240805@gmail.com",
+          "source": "1ca77f2c192e41b79d861d65cdc78096f6036682",
+          "title": "style(customer): improve responsive pages and login layout",
+          "date": "2026-11-11T10:03:00+07:00",
+          "branch": "fix/phuong-api-rewrite"
+        }
+      ],
+      "mergeDate": "2026-11-11T10:29:00+07:00",
+      "head": "ae495daaebdf7ae0e7c3a2a979ac86530648103b",
+      "oldBranch": "ed8286b946c33609b5813dcf21383d1c10c98dac",
+      "commits": [
+        {
+          "number": 29,
+          "owner": "Phuong Nguyen",
+          "email": "phuongnguyen240805@gmail.com",
+          "source": "1ca77f2c192e41b79d861d65cdc78096f6036682",
+          "title": "style(customer): improve responsive pages and login layout",
+          "date": "2026-11-11T10:03:00+07:00",
+          "branch": "fix/phuong-api-rewrite",
+          "commit": "ae495daaebdf7ae0e7c3a2a979ac86530648103b"
+        }
+      ],
+      "pr": 19,
+      "actualMerge": "8981a9ac3a368b78dd600820627ea61711838745",
+      "merge": "d6e05ae9b273af7e2c62263650d114311d20784f"
+    },
+    {
+      "index": 8,
+      "owner": "VyLe",
+      "branch": "fix/vyle-deployment-config",
+      "items": [
+        {
+          "number": 30,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "6a99c0b69cacf749c230c27c04d0e8e3253eb239",
+          "title": "fix(ui): correct login autofill and responsive admin and staff dashboards",
+          "date": "2026-11-11T11:02:00+07:00",
+          "branch": "fix/vyle-deployment-config"
+        }
+      ],
+      "mergeDate": "2026-11-11T11:31:00+07:00",
+      "head": "89e034c7a4c0e71bc85cd5563818ab7e6e635b3f",
+      "oldBranch": "f0c51085310dafaf93d2243e869f53c1521e50b4",
+      "commits": [
+        {
+          "number": 30,
+          "owner": "VyLe",
+          "email": "vyltn.23ite@vku.udn.vn",
+          "source": "6a99c0b69cacf749c230c27c04d0e8e3253eb239",
+          "title": "fix(ui): correct login autofill and responsive admin and staff dashboards",
+          "date": "2026-11-11T11:02:00+07:00",
+          "branch": "fix/vyle-deployment-config",
+          "commit": "89e034c7a4c0e71bc85cd5563818ab7e6e635b3f"
+        }
+      ],
+      "pr": 20,
+      "actualMerge": "70530b783a444ca0273ef60346031947741b480d",
+      "merge": "9d6235188747d344e57c42a6bc104630f43d5b37"
+    },
+    {
+      "index": 9,
+      "owner": "DangY",
+      "branch": "fix/dangy-auth-route",
+      "items": [
+        {
+          "number": 31,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "9179d1ed18a221996acc48e0c71a6d209e886e44",
+          "title": "fix(styles): restore table text visibility and dark autofill colors",
+          "date": "2026-11-11T12:18:00+07:00",
+          "branch": "fix/dangy-auth-route"
+        }
+      ],
+      "mergeDate": "2026-11-11T12:47:00+07:00",
+      "head": "9ccdc8024ce9b759087bac6b5526aaeaf6c69c3b",
+      "oldBranch": "19c832b92cf44946ab51308fbf59f418e7acae02",
+      "commits": [
+        {
+          "number": 31,
+          "owner": "DangY",
+          "email": "ydd.23ite@vku.udn.vn",
+          "source": "9179d1ed18a221996acc48e0c71a6d209e886e44",
+          "title": "fix(styles): restore table text visibility and dark autofill colors",
+          "date": "2026-11-11T12:18:00+07:00",
+          "branch": "fix/dangy-auth-route",
+          "commit": "9ccdc8024ce9b759087bac6b5526aaeaf6c69c3b"
+        }
+      ],
+      "pr": 21,
+      "actualMerge": "1132924b29263037cad16549042ad0c7ecca17e7",
+      "merge": "f807393babbc9428ffd6630b814e7d3e67b11a56"
+    },
+    {
+      "index": 10,
+      "owner": "Phuong Nguyen",
+      "branch": "fix/phuong-api-rewrite",
+      "items": [
+        {
+          "number": 32,
+          "owner": "Phuong Nguyen",
+          "email": "phuongnguyen240805@gmail.com",
+          "source": "21c75a7b9a6a2f15e3ca6208ce279fee8b2dc9cf",
+          "title": "fix(login): adjust mobile spacing and rounded input styles",
+          "date": "2026-11-11T13:54:00+07:00",
+          "branch": "fix/phuong-api-rewrite"
+        }
+      ],
+      "mergeDate": "2026-11-11T14:28:00+07:00",
+      "head": "3257ba5530485f8ac16606bcbd40ba7eea4cd2e5",
+      "oldBranch": "ae495daaebdf7ae0e7c3a2a979ac86530648103b",
+      "commits": [
+        {
+          "number": 32,
+          "owner": "Phuong Nguyen",
+          "email": "phuongnguyen240805@gmail.com",
+          "source": "21c75a7b9a6a2f15e3ca6208ce279fee8b2dc9cf",
+          "title": "fix(login): adjust mobile spacing and rounded input styles",
+          "date": "2026-11-11T13:54:00+07:00",
+          "branch": "fix/phuong-api-rewrite",
+          "commit": "3257ba5530485f8ac16606bcbd40ba7eea4cd2e5"
+        }
+      ],
+      "pr": 22,
+      "actualMerge": "3594caeb971b2ed304fac2e8c735cc0013fdef33",
+      "merge": "0225ad46f7a289c8ba96e7b9ed63620f5892ca91"
+    }
+  ]
+}
