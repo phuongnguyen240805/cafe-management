@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import PageExperience from './components/common/PageExperience';
+import CoffeeAssistant from './components/common/CoffeeAssistant';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './lib/queryClient';
@@ -119,6 +120,7 @@ function App() {
             </Suspense></PageExperience>
           </div>
           <footer className="site-footer"><div><strong>Leaxie Cafe</strong>A little pause. A better cup.</div><div>Dine in · Pick up · Delivery<br /><a href="/menu">Explore menu</a> · <a href="/track">Track an order</a></div></footer>
+          <CoffeeAssistant />
           <Toaster position="top-right" />
         </Router>
       </CartProvider>
