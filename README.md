@@ -265,3 +265,13 @@ Mở http://localhost:8080. Đăng nhập bằng username `admin`; mật khẩu 
 Database tự tạo schema, seed menu và áp dụng các migration khi volume database trống lần đầu. Bootstrap tạo admin nếu chưa có, không đổi mật khẩu tài khoản đã tồn tại. `docker compose down` giữ database và ảnh upload. Không dùng `down -v` trừ khi muốn xóa toàn bộ dữ liệu local. Khi schema thay đổi sau lần khởi tạo, cần migration có kiểm soát; init SQL không tự chạy lại.
 
 PostgreSQL và PostgREST không publish cổng host; chỉ Express truy cập REST. Ảnh upload lưu trong volume `upload_data`, URL cùng origin `/uploads/`. Hiện ảnh minh chứng theo mô hình cũ có URL công khai: chỉ dùng dữ liệu thử nghiệm, cần cơ chế truy cập riêng trước production. Đây là cấu hình local; không dùng làm hệ thống Internet production khi các Issue bảo mật chưa được xử lý.
+
+## Giao diện quản lý, Việt/Anh và checkout Việt Nam
+
+Xem [hướng dẫn cấu hình thanh toán/GHN](docs/vietnam-checkout-ghn.md). Frontend hỗ trợ VI/EN; checkout dùng VND, Techcombank và COD/tiền mặt. GHN cần GHN_TOKEN và GHN_SHOP_ID phía backend. Chưa cấu hình thì vẫn chọn địa chỉ đầy đủ, nhưng chỉ đặt mang đi/tại quán; hệ thống không dùng phí giao hàng giả.
+
+Database có sẵn: áp dụng riêng migrations/007_vietnam_checkout.sql và migrations/008_demo_prices_vnd.sql sau khi sao lưu. Không chạy lại tất cả migration cũ.
+
+## Tài khoản khách hàng & Đơn mua
+
+Khách xem menu tự do, cần đăng ký/đăng nhập để đặt món. Mục Đơn mua chỉ hiển thị đơn của tài khoản hiện tại; API tra cứu và ảnh thanh toán đã chuyển sang kiểm tra quyền sở hữu. Đơn cũ chưa gắn tài khoản vẫn do Admin/Staff quản lý. Xem [hướng dẫn quyền riêng tư và migration](docs/customer-accounts.md).

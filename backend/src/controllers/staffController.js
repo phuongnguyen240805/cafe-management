@@ -34,7 +34,7 @@ const deleteStaff = async (req, res, next) => {
     const { error } = await supabase
       .from('users')
       .delete()
-      .eq('id', req.params.id);
+      .eq('id', req.params.id).eq('role','staff');
     if (error) throw error;
     res.json({ message: 'Staff deleted' });
   } catch (err) {

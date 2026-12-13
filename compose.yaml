@@ -51,6 +51,14 @@ services:
       NODE_ENV: production
       PORT: 5000
       ALLOWED_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      GHN_TOKEN: ${GHN_TOKEN:-}
+      GHN_SHOP_ID: ${GHN_SHOP_ID:-}
+      GHN_ENV: ${GHN_ENV:-production}
+      GHN_ITEM_WEIGHT_GRAMS: ${GHN_ITEM_WEIGHT_GRAMS:-500}
+      GHN_PACKAGING_WEIGHT_GRAMS: ${GHN_PACKAGING_WEIGHT_GRAMS:-200}
+      GHN_PACKAGE_LENGTH_CM: ${GHN_PACKAGE_LENGTH_CM:-25}
+      GHN_PACKAGE_WIDTH_CM: ${GHN_PACKAGE_WIDTH_CM:-20}
+      GHN_PACKAGE_HEIGHT_CM: ${GHN_PACKAGE_HEIGHT_CM:-20}
     volumes:
       - upload_data:/app/uploads
     depends_on:

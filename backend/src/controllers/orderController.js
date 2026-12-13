@@ -1,14 +1,16 @@
 const supabase = require('../config/supabase');
 const { v4: uuidv4 } = require('uuid');
-const jwt = require('jsonwebtoken');
+const { ownedQuery } = require('../services/orderAccess');
 const { cache } = require('../services/cache');
+const { priceCart } = require('../services/checkout');
+const shipping = require('../services/ghn');
 
 // Allowed transitions and role permissions
 const allowedTransitions = {
   Pending: ['Preparing', 'Cancelled'],
   Preparing: ['Ready for Pickup', 'Served', 'Out for Delivery', 'Cancelled'],
-  'Ready for Pickup': ['Completed', 'Cancelled'],
-  'Served': ['Completed', 'Cancelled'],
+  'Ready for Pickup': ['Completed'],
+  'Served': ['Completed'],
   'Out for Delivery': ['Delivered'],
   Delivered: ['Completed'],
   Completed: [],
@@ -60,12 +62,8 @@ const getOrders = async (req, res, next) => {
 const getOrderByNumber = async (req, res, next) => {
   try {
     const { order_number } = req.params;
-    const { data, error } = await supabase
-      .from('orders')
-      .select('*, order_items(*, products(name, price))')
-      .eq('order_number', order_number)
-      .limit(1)
-      .single();
+    const { data, error } = await ownedQuery(supabase.from('orders').select('*, order_items(*, products(name, price))').eq('order_number', order_number), req.user).limit(1).single();
+    if (!error && data && req.user.role === 'customer' && data.customer_id !== req.user.id) return res.status(404).json({ message: 'Order not found' });
     if (error) {
       // If not found, supabase returns error - handle gracefully
       return res.status(404).json({ message: 'Order not found' });
@@ -80,12 +78,7 @@ const getOrderLogs = async (req, res, next) => {
   try {
     const { order_number } = req.params;
     // First get the order ID
-    const { data: order, error: orderError } = await supabase
-      .from('orders')
-      .select('id')
-      .eq('order_number', order_number)
-      .limit(1)
-      .single();
+    const { data: order, error: orderError } = await ownedQuery(supabase.from('orders').select('id').eq('order_number', order_number), req.user).limit(1).single();
     if (orderError || !order) {
       return res.status(404).json({ message: 'Order not found' });
     }
@@ -109,30 +102,23 @@ const createOrder = async (req, res, next) => {
     const {
       customer_name,
       items: itemsRaw,
-      total_amount: totalAmountRaw,
       payment_method,
       order_type,
       address,
       landmark,
       contact_number,
       payment_reference,
-      delivery_fee: deliveryFeeRaw,
       notes,
       table_number
     } = body;
 
-    const items = Array.isArray(itemsRaw) ? itemsRaw : (typeof itemsRaw === 'string' ? JSON.parse(itemsRaw) : []);
-    const total_amount = Number(totalAmountRaw) || 0;
-    const delivery_fee = Number(deliveryFeeRaw) || 0;
-
-    // Stock validation - check availability before creating order
-    const productIds = items.map(item => item.product_id);
-    const { data: products, error: productsError } = await supabase
-      .from('products')
-      .select('id, name, stock, status')
-      .in('id', productIds);
-
-    if (productsError) throw productsError;
+    const pricing = await priceCart(Array.isArray(itemsRaw) ? itemsRaw : []);
+    const { items, products } = pricing;
+    const shippingQuote = order_type === 'Delivery' ? shipping.validateQuote(body, pricing) : null;
+    const delivery_fee = shippingQuote?.fee || 0;
+    const total_amount = pricing.subtotal + delivery_fee;
+    if (payment_method === 'Techcombank' && !payment_reference && !req.file) return res.status(400).json({ message: 'Please provide the bank transfer reference or payment proof.' });
+    if (payment_method === 'Cash on Delivery' && order_type !== 'Delivery') return res.status(400).json({ message: 'COD is only available for delivery orders.' });
 
     // Check for out of stock items
     const outOfStockItems = [];
@@ -180,22 +166,27 @@ const createOrder = async (req, res, next) => {
     }
 
     // Determine initial payment status
-    const digitalMethods = ['GCash', 'Maya', 'Card'];
+    const digitalMethods = ['Techcombank'];
     let payment_status = null;
     if (digitalMethods.includes(payment_method)) payment_status = 'Pending Verification';
-    else if (payment_method === 'Cash on Delivery' || payment_method === 'Cash') payment_status = 'Paid';
+    else if (payment_method === 'Cash on Delivery' || payment_method === 'Cash') payment_status = 'Pending Collection';
 
     // 1. Create Order
     const orderPayload = {
       customer_name,
+      customer_id: req.user.id,
       order_number,
       total_amount,
+      currency: 'VND',
+      shipping_provider: shippingQuote ? 'GHN' : null,
+      shipping_details: shippingQuote,
+      expected_delivery_time: shippingQuote?.expected_delivery_time || null,
       payment_method,
       payment_status,
       payment_reference: payment_reference || null,
       payment_proof: payment_proof_url,
       order_type: order_type || 'Pickup',
-      address: address || null,
+      address: shippingQuote?.address || address || null,
       landmark: landmark || null,
       contact_number: contact_number || null,
       delivery_fee: delivery_fee || 0,
@@ -265,6 +256,7 @@ const updateOrderStatus = async (req, res, next) => {
     const { status } = req.body;
     const note = req.body.note || null;
     const id = req.params.id;
+    if(status==='Cancelled'){req.body.reason=req.body.note||'Cancelled by cafe staff';return cancelOrder(req,res,next);}
 
     // fetch current order
     const { data: order, error: fetchErr } = await supabase
@@ -275,6 +267,7 @@ const updateOrderStatus = async (req, res, next) => {
     if (fetchErr) return res.status(404).json({ message: 'Order not found' });
 
     const currentStatus = order.status;
+    if (status === 'Completed' && order.payment_status !== 'Paid') return res.status(400).json({ message: 'Confirm payment collection before completing this order.' });
 
     if (status === currentStatus) return res.json(order);
 
@@ -399,110 +392,14 @@ const verifyPayment = async (req, res, next) => {
   }
 };
 
-const cancelOrder = async (req, res, next) => {
-  try {
-    const { id } = req.params;
-    const { reason } = req.body;
-
-    // fetch order
-    const { data: order, error: fetchErr } = await supabase
-      .from('orders')
-      .select('*')
-      .eq('id', id)
-      .single();
-    if (fetchErr) return res.status(404).json({ message: 'Order not found' });
-
-    // Only allow cancel for certain statuses or allow admin/staff override
-    const cancellable = ['Pending', 'Preparing', 'Out for Delivery'];
-
-    // Also allow cancel if payment was rejected
-    if (order.payment_status === 'Rejected') {
-      isAllowed = true;
-    }
-
-    let isAllowed = cancellable.includes(order.status);
-
-    // if request contains Authorization header, try to decode and check role
-    let actingUserId = null;
-    let actingUserRole = null;
-    const authHeader = req.headers.authorization;
-    if (authHeader && authHeader.startsWith('Bearer ')) {
-      const token = authHeader.split(' ')[1];
-      try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        actingUserId = decoded.id || decoded.userId || null;
-        actingUserRole = decoded.role || null;
-        // allow staff/admin to cancel regardless of current status
-        if (actingUserRole === 'admin' || actingUserRole === 'staff') isAllowed = true;
-      } catch (e) {
-        // invalid token - ignore and proceed with public rules
-      }
-    }
-
-    if (!isAllowed) {
-      return res.status(400).json({ message: `Cannot cancel order in status ${order.status}` });
-    }
-
-    const { data, error } = await supabase
-      .from('orders')
-      .update({ status: 'Cancelled', cancellation_reason: reason || null, cancellation_time: new Date().toISOString() })
-      .eq('id', id)
-      .select()
-      .single();
-    if (error) throw error;
-
-    // write a cancellation log
-    try {
-      await supabase.from('order_logs').insert([{
-        order_id: id,
-        old_status: order.status,
-        new_status: 'Cancelled',
-        changed_by: actingUserId,
-        notes: reason || 'Cancelled by customer'
-      }]);
-    } catch (logErr) {
-      console.error('Failed to write cancellation log', logErr.message || logErr);
-    }
-
-    // Restore stock for cancelled order
-    try {
-      const { data: orderItems } = await supabase
-        .from('order_items')
-        .select('product_id, quantity')
-        .eq('order_id', id);
-
-      if (orderItems && orderItems.length > 0) {
-        for (const item of orderItems) {
-          // Get current stock
-          const { data: product } = await supabase
-            .from('products')
-            .select('stock')
-            .eq('id', item.product_id)
-            .single();
-
-          if (product) {
-            const newStock = (product.stock || 0) + item.quantity;
-            await supabase
-              .from('products')
-              .update({ stock: newStock })
-              .eq('id', item.product_id);
-          }
-        }
-        // Invalidate product cache so API returns fresh stock values after restore
-        try {
-          cache.flushAll();
-        } catch (e) {
-          console.warn('Failed to flush cache after stock restore', e?.message || e);
-        }
-      }
-    } catch (stockErr) {
-      console.error('Failed to restore stock', stockErr.message || stockErr);
-    }
-
-    res.json(data);
-  } catch (err) {
-    next(err);
-  }
+const cancelOrder = async (req,res,next) => {
+ try {
+  const reason=String(req.body.reason||'').trim();
+  if(reason.length<3||reason.length>500)return res.status(400).json({message:'Please provide a cancellation reason (3–500 characters).'});
+  const {data,error}=await supabase.rpc('cancel_owned_order',{p_order_id:req.params.id,p_actor_id:req.user.id,p_actor_role:req.user.role,p_reason:reason});
+  if(error){if(error.code==='P0002')return res.status(404).json({message:'Order not found'});if(error.code==='P0001')return res.status(400).json({message:'This order can no longer be cancelled'});throw error;}
+  cache.flushAll();res.json(data);
+ } catch(error){next(error);}
 };
 
 module.exports = { getOrders, createOrder, updateOrderStatus, verifyPayment, getOrderByNumber, getOrderLogs, cancelOrder };

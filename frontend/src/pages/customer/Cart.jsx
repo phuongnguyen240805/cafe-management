@@ -1,18 +1,24 @@
+import { useTranslation } from "../../i18n/Language";
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 import { FaTrash } from 'react-icons/fa';
 import formatCurrencyPHP from '../../utils/currency';
-
 const Cart = () => {
-  const { cart, removeFromCart, updateQuantity, totalAmount } = useContext(CartContext);
-
+  const {
+    t,
+    locale,
+    language
+  } = useTranslation();
+  const {
+    cart,
+    removeFromCart,
+    updateQuantity,
+    totalAmount
+  } = useContext(CartContext);
   if (cart.length === 0) {
-    return (
-      <>
+    return <>
         <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
-
           .empty-cart {
             min-height: calc(100vh - 72px);
             display: flex;
@@ -23,10 +29,10 @@ const Cart = () => {
             background: linear-gradient(180deg, var(--bg-900) 0%, var(--bg-800) 100%);
             color: var(--panel-contrast);
             padding: 28px;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Leaxie Sans', sans-serif;
           }
 
-          .empty-cart h2 { color: #e8c97a; font-family: 'Playfair Display', serif; }
+          .empty-cart h2 { color: #e8c97a; font-family: 'Leaxie Serif', serif; }
 
           .btn-primary {
             padding: 10px 16px;
@@ -39,31 +45,26 @@ const Cart = () => {
         `}</style>
 
         <div className="empty-cart">
-          <h2>Your cart is empty</h2>
-          <Link to="/menu" className="btn-primary">Go to Menu</Link>
+          <h2>{t("Your cart is empty")}</h2>
+          <Link to="/menu" className="btn-primary">{t("Go to Menu")}</Link>
         </div>
-      </>
-    );
+      </>;
   }
-
-  return (
-    <>
+  return <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
-
         .cart-container {
           min-height: calc(100vh - 72px);
           padding: 28px 36px;
           background: linear-gradient(180deg, var(--bg-900) 0%, var(--bg-800) 100%);
           color: rgba(255,255,255,0.92);
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'Leaxie Sans', sans-serif;
         }
         .cart-content {
           max-width: 800px;
           margin: 0 auto;
         }
 
-        .cart-content h1 { font-family: 'Playfair Display', serif; color: #e8c97a; margin-bottom: 14px; }
+        .cart-content h1 { font-family: 'Leaxie Serif', serif; color: #e8c97a; margin-bottom: 14px; }
 
         .cart-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
 
@@ -117,35 +118,39 @@ const Cart = () => {
 
       <div className="cart-container">
         <div className="cart-content">
-          <h2>Your Cart</h2>
+          <h2>{t("Your Cart")}</h2>
         <div className="cart-items">
-          {cart.map((item) => {
+          {cart.map(item => {
             const stock = item.stock ?? item.inventory ?? item.quantity_available ?? null;
             const canIncrease = stock == null ? true : item.quantity < stock;
-            return (
-              <div key={item.id} className="cart-item">
+            return <div key={item.id} className="cart-item">
                 <div className="item-info">
                   <h3>{item.name}</h3>
-                  <p style={{ marginBottom: 8 }}>{formatCurrencyPHP(item.price)} x {item.quantity}</p>
-                  <div style={{ fontSize: 13, color: 'rgba(232,201,122,0.6)' }}>
-                    Stock: {stock == null ? 'N/A' : stock}
+                  <p style={{
+                  marginBottom: 8
+                }}>{formatCurrencyPHP(item.price)}{t("x")}{item.quantity}</p>
+                  <div style={{
+                  fontSize: 13,
+                  color: 'rgba(232,201,122,0.6)'
+                }}>{t("Stock:")}{stock == null ? t('N/A') : stock}
                   </div>
                 </div>
                 <div className="item-actions">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <button
-                      onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
-                      className="btn-delete"
-                    >
+                  <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8
+                }}>
+                    <button onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))} className="btn-delete">
                       -
                     </button>
-                    <div style={{ minWidth: 28, textAlign: 'center' }}>{item.quantity}</div>
-                    <button
-                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="btn-add"
-                      disabled={!canIncrease}
-                      style={{ padding: '6px 10px' }}
-                    >
+                    <div style={{
+                    minWidth: 28,
+                    textAlign: 'center'
+                  }}>{item.quantity}</div>
+                    <button onClick={() => updateQuantity(item.id, item.quantity + 1)} className="btn-add" disabled={!canIncrease} style={{
+                    padding: '6px 10px'
+                  }}>
                       +
                     </button>
                   </div>
@@ -154,18 +159,15 @@ const Cart = () => {
                     <FaTrash />
                   </button>
                 </div>
-              </div>
-            );
+              </div>;
           })}
         </div>
         <div className="cart-summary">
-          <h2>Total: {formatCurrencyPHP(totalAmount)}</h2>
-          <Link to="/checkout" className="btn-primary">Proceed to Checkout</Link>
+          <h2>{t("Total:")}{formatCurrencyPHP(totalAmount)}</h2>
+          <Link to="/checkout" className="btn-primary">{t("Proceed to Checkout")}</Link>
         </div>
         </div>
       </div>
-    </>
-  );
+    </>;
 };
-
 export default Cart;

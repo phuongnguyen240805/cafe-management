@@ -1,8 +1,12 @@
-const express = require('express');
-const { login, refreshToken } = require('../controllers/authController');
-const router = express.Router();
-
-router.post('/login', login);
-router.post('/refresh', refreshToken);
-
-module.exports = router;
+const express=require('express');
+const rateLimit=require('express-rate-limit');
+const {login,register,me,refreshToken}=require('../controllers/authController');
+const auth=require('../middleware/authMiddleware');
+const router=express.Router();
+router.use((req,res,next)=>{res.set('Cache-Control','no-store');next();});
+const limiter=rateLimit({windowMs:15*60000,limit:20,standardHeaders:true,legacyHeaders:false});
+router.post('/login',limiter,login);
+router.post('/register',limiter,register);
+router.get('/me',auth,me);
+router.post('/refresh',auth,refreshToken);
+module.exports=router;

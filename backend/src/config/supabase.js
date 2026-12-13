@@ -18,7 +18,7 @@ if (!supabaseServiceKey) {
 }
 
 const supabase = process.env.LOCAL_REST_URL
-  ? { from: (table) => createClient('http://local.invalid', 'local-only', {
+  ? { rpc: (name,args) => createClient('http://local.invalid', 'local-only', {global:{fetch:(url,options={})=>{const headers=new Headers(options.headers);headers.delete('authorization');headers.delete('apikey');return fetch(String(url).replace('http://local.invalid/rest/v1',process.env.LOCAL_REST_URL),{...options,headers});}}}).rpc(name,args), from: (table) => createClient('http://local.invalid', 'local-only', {
       global: { fetch: (url, options = {}) => {
         const headers = new Headers(options.headers);
         headers.delete('authorization'); headers.delete('apikey');

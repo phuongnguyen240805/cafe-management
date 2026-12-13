@@ -4,7 +4,7 @@
 #root :is(a,button,input,summary):focus-visible{outline:2px solid #586448;outline-offset:5px}
 #root :is(button,a,summary){touch-action:manipulation}
 #root .nav-links>a{margin:0}
-#root :is(.cart-content,.checkout-content,.track-content)>h2{font:400 30px Georgia,serif;color:#513720;margin:12px 0 28px}
+#root :is(.cart-content,.checkout-content,.track-content)>h2{font:400 30px 'Leaxie Serif',serif;color:#513720;margin:12px 0 28px}
 #root .empty-cart{min-height:300px}
 #root .ritual-hero{grid-template-columns:1fr 1.04fr;padding:0;gap:0;min-height:550px;overflow:visible;background:#ede3d2;border-radius:28px;margin:32px 0 45px;isolation:isolate}
 #root .ritual-hero .coffee-hero-copy{padding:48px 42px 42px;min-width:0}
@@ -17,16 +17,16 @@
 .ritual-hero-visual{position:relative;margin:0;align-self:stretch;min-width:0;border-radius:12px 28px 28px 12px;isolation:isolate}
 .ritual-hero-visual>img{display:block;width:100%;height:100%;min-height:550px;object-fit:cover;border-radius:inherit;object-position:55% center}
 .ritual-hero-visual::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(0deg,#241a1440,transparent 45%)}
-.ritual-photo-note{position:absolute;bottom:28px;right:26px;font:italic 19px Georgia,serif;color:#fffaf2;z-index:1;text-shadow:0 1px 8px #35261c}
+.ritual-photo-note{position:absolute;bottom:28px;right:26px;font:italic 19px 'Leaxie Serif',serif;color:#fffaf2;z-index:1;text-shadow:0 1px 8px #35261c}
 .ritual-floating-note{position:absolute;left:-26px;bottom:66px;z-index:2;background:#fffaf2f0;padding:23px 27px;border-radius:5px 20px 20px;box-shadow:0 14px 48px #38291e20;backdrop-filter:blur(14px);transform:rotate(-4deg)}
 .ritual-floating-note>span{font-size:9px;letter-spacing:.15em;color:#746253}
-.ritual-floating-note strong{display:block;font:26px Georgia,serif;color:#493527;margin:10px 0}
+.ritual-floating-note strong{display:block;font:26px 'Leaxie Serif',serif;color:#493527;margin:10px 0}
 .ritual-floating-note i{font-style:normal;font-size:11px;color:#697153}
 .ritual-divider{display:flex;align-items:center;justify-content:space-evenly;gap:18px;border-block:1px solid #cbb89b70;padding:23px 12px;font-size:10px;letter-spacing:.19em;color:#806b56}
 .ritual-divider i{font-size:22px;color:#8c775c;font-style:normal}
 .ritual-discover{margin:64px 0 56px}
 .ritual-section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
-#root .ritual-section-heading h2{font:400 clamp(28px,3.2vw,42px)/1.2 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:12px 0 0;color:#493527}
+#root .ritual-section-heading h2{font:400 clamp(28px,3.2vw,42px)/1.2 'Leaxie Serif','Leaxie Serif',serif;letter-spacing:-.035em;margin:12px 0 0;color:#493527}
 .ritual-section-heading .coffee-secondary{flex-shrink:0;margin-bottom:5px}
 .ritual-moment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .ritual-moment-card{display:block;text-decoration:none;color:#493527;min-width:0;border-radius:18px}
@@ -35,10 +35,10 @@
 .ritual-moment-image::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#241a1430,transparent 40%)}
 .ritual-moment-image>span{position:absolute;top:18px;left:18px;font-size:12px;color:white;z-index:1;letter-spacing:.14em}
 .ritual-moment-image>b{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#fffaf2e8;font-size:20px;font-weight:400;transition:transform .3s ease}
-.ritual-moment-card h3{font:400 clamp(22px,2vw,28px) Georgia,serif;letter-spacing:-.025em;margin:21px 0 10px}
+.ritual-moment-card h3{font:400 clamp(22px,2vw,28px) 'Leaxie Serif',serif;letter-spacing:-.025em;margin:21px 0 10px}
 .ritual-moment-card p{color:#786451;font-size:14px;line-height:1.6;margin:0 0 17px}
 .ritual-card-link{font-size:12px;color:#5b654b;display:inline-flex;gap:20px;align-items:center;border-bottom:1px solid #9ba18c;padding-bottom:6px}
-.ritual-menu-note{font:italic 17px Georgia,serif;color:#786451;padding-bottom:3px}
+.ritual-menu-note{font:italic 17px 'Leaxie Serif',serif;color:#786451;padding-bottom:3px}
 #root .ritual-product-image{position:relative;width:100%;overflow:hidden;border-radius:12px;background:#ecdfcc}
 #root .ritual-product-image img{display:block;transition:transform .55s ease}
 .ritual-product-image small{position:absolute;bottom:9px;left:9px;padding:5px 8px;background:#fffaf2e8;color:#624126!important;border-radius:5px;font-size:10px}
@@ -47,13 +47,13 @@
 .ritual-invitation{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:#e9e4d6;border-radius:24px;overflow:hidden;margin:64px 0 18px}
 .ritual-invitation>img{display:block;width:100%;height:100%;min-height:380px;object-fit:cover}
 .ritual-invitation>div{padding:44px}
-.ritual-invitation h2{font:400 clamp(30px,3.6vw,46px)/1.2 Georgia,serif;letter-spacing:-.035em;color:#493527;margin:22px 0}
+.ritual-invitation h2{font:400 clamp(30px,3.6vw,46px)/1.2 'Leaxie Serif',serif;letter-spacing:-.035em;color:#493527;margin:22px 0}
 .ritual-invitation h2 em{font-weight:400;color:#697153}
 .ritual-invitation p:not(.coffee-eyebrow){color:#746253;font-size:14px;line-height:1.8;margin-bottom:24px;max-width:370px}
 .ritual-image-credit{font-size:10px;color:#786451;text-align:right;margin:12px 0 32px}
 .ritual-route-banner{display:grid;grid-template-columns:1.6fr 1fr;min-height:235px;background:#eae0ce;border-radius:24px;overflow:hidden;margin:26px 0 12px}
 .ritual-route-banner>div{padding:34px 40px;align-self:center}
-.ritual-route-banner h1{font:400 clamp(32px,4vw,50px)/1.12 Georgia,serif;letter-spacing:-.04em;color:#493527;margin:18px 0}
+.ritual-route-banner h1{font:400 clamp(32px,4vw,50px)/1.12 'Leaxie Serif',serif;letter-spacing:-.04em;color:#493527;margin:18px 0}
 .ritual-route-banner p:last-child{font-size:14px;line-height:1.7;color:#746253;max-width:440px}
 .ritual-route-banner>img{display:block;object-fit:cover;width:100%;height:100%;max-height:300px}
 #root .brule-card{position:relative}

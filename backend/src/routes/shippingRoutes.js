@@ -1,0 +1,12 @@
+const express=require('express');
+const Joi=require('joi');
+const rateLimit=require('express-rate-limit');
+const ghn=require('../services/ghn');
+const {priceCart}=require('../services/checkout');
+const router=express.Router();
+const schema=Joi.object({customer_name:Joi.string().trim().min(1).max(255).required(),contact_number:Joi.string().pattern(/^(0\d{9}|\+84\d{9})$/).required(),address_line:Joi.string().trim().min(3).max(500).required(),province_id:Joi.number().integer().positive().required(),ward_id:Joi.number().integer().positive().required(),payment_method:Joi.string().valid('Techcombank','Cash on Delivery').required(),items:Joi.array().items(Joi.object({product_id:Joi.string().uuid().required(),quantity:Joi.number().integer().min(1).max(100).required()})).min(1).max(30).required()});
+router.get('/config',(req,res)=>res.json({configured:ghn.configured(),provider:'GHN',currency:'VND',address_model:'province-ward',estimated_package:true}));
+router.get('/provinces',async(req,res,next)=>{try{res.json(await ghn.provinces());}catch(e){next(e);}});
+router.get('/wards',async(req,res,next)=>{try{if(!/^\d+$/.test(req.query.province_id||'')) return res.status(400).json({message:'Invalid province.'});res.json(await ghn.wards(req.query.province_id));}catch(e){next(e);}});
+router.post('/quote',require('../middleware/authMiddleware'),require('../middleware/roleMiddleware')(['customer']),rateLimit({windowMs:60000,limit:15,standardHeaders:true,legacyHeaders:false}),async(req,res,next)=>{try{const {value,error}=schema.validate(req.body,{stripUnknown:true});if(error)return res.status(400).json({message:'Please check the recipient, address and selected products.'});res.json(await ghn.quote(value,await priceCart(value.items)));}catch(e){next(e);}});
+module.exports=router;

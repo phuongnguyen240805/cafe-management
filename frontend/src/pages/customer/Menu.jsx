@@ -1,202 +1,101 @@
-import React, { useContext, useState } from 'react';
+import { useTranslation } from "../../i18n/Language";
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { FiSearch, FiPlus, FiCheck, FiX } from 'react-icons/fi';
 import { useQuery } from '@tanstack/react-query';
 import API from '../../services/api';
 import { CartContext } from '../../context/CartContext';
 import toast from 'react-hot-toast';
-import formatCurrencyPHP from '../../utils/currency';
+import formatCurrency from '../../utils/currency';
 import CafeImage from '../../components/common/CafeImage';
-
-const Menu = ({ embedded = false }) => {
-  const { addToCart } = useContext(CartContext);
-  const [search, setSearch] = useState('');
+const categories = [['all', 'All favorites'], ['coffee', 'Coffee'], ['milk', 'Milk & mellow'], ['tea', 'Tea & more']];
+const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
+const illustrativePhoto = name => {
+  const text = normalize(name);
+  if (/croissant|pastry|cake|banh/.test(text)) return ['/images/cafe-hero.webp', 'left top'];
+  if (/latte|cappuccino|milk|sua/.test(text)) return ['/images/coffee-table.jpg', 'center'];
+  if (/espresso|americano|black/.test(text)) return ['/images/coffee-moment.jpg', 'center'];
+  return ['/images/coffee-ritual.jpg', 'center'];
+};
+const matchesCategory = (product, category) => {
+  const text = normalize(`${product.name} ${product.description || ''}`);
+  if (category === 'coffee') return /coffee|espresso|americano|latte|cappuccino|mocha|cafe|ca phe/.test(text);
+  if (category === 'milk') return /milk|latte|cappuccino|cream|sua|mocha|flat white/.test(text);
+  if (category === 'tea') return /tea|matcha|tra\b|chocolate|cocoa/.test(text);
+  return true;
+};
+export default function Menu({
+  embedded = false
+}) {
+  const {
+    t,
+    locale,
+    language
+  } = useTranslation();
+  const {
+    addToCart
+  } = useContext(CartContext);
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const search = params.get('q') || '';
+  const category = categories.some(([key]) => key === params.get('category')) ? params.get('category') : 'all';
   const [addedId, setAddedId] = useState(null);
-  const feedbackTimer = React.useRef(null);
-  React.useEffect(() => () => clearTimeout(feedbackTimer.current), []);
-
-  const { data: products = [], isLoading, error, refetch } = useQuery({
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const update = (key, value) => setParams(previous => {
+    const next = new URLSearchParams(previous);
+    if (value && value !== 'all') next.set(key, value);else next.delete(key);
+    return next;
+  }, {
+    replace: true,
+    preventScrollReset: true
+  });
+  const {
+    data: products = [],
+    isLoading,
+    error,
+    refetch
+  } = useQuery({
     queryKey: ['products'],
     queryFn: async () => {
-      const res = await API.get('/products');
-      return res.data;
+      const {
+        data
+      } = await API.get('/products');
+      return Array.isArray(data) ? data : data.data || [];
     },
-    staleTime: 1000 * 60 * 5, // 5 minutes
+    staleTime: 30000
   });
-
-  const visibleProducts = products.filter(product => `${product.name} ${product.description || ''}`.toLowerCase().includes(search.toLowerCase().trim()));
-
-  const handleAddToCart = (product) => {
-    const added = addToCart(product);
-    if (added) {
+  const visible = products.filter(p => p.status !== 'archived' && matchesCategory(p, category) && normalize(`${p.name} ${p.description || ''}`).includes(normalize(search.trim())));
+  const add = product => {
+    if (addToCart(product)) {
       setAddedId(product.id);
-      clearTimeout(feedbackTimer.current);
-      feedbackTimer.current = setTimeout(() => setAddedId(null), 1600);
-      toast.success(`${product.name} added to cart`);
-    } else {
-      toast.error(`${product.name} is out of stock or reached maximum quantity`);
-    }
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setAddedId(null), 1600);
+      toast.success(t("{value0} added to your bag", {
+        value0: product.name
+      }));
+    } else toast.error(t('You’ve reached the available quantity. Please check your bag.'));
   };
-
-  if (isLoading) {
-    return (
-      <div className="menu-container">
-        <h2>Our Menu</h2>
-        <p role="status">Preparing the menu…</p>
-        <div className="product-grid" aria-hidden="true">{[1,2,3].map(n => <div key={n} className="menu-skeleton" />)}</div>
-      </div>
-    );
-  }
-
-  return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
-
-        .menu-container {
-          font-family: 'DM Sans', sans-serif;
-          background: linear-gradient(180deg, var(--bg-900) 0%, var(--bg-800) 100%);
-          min-height: calc(100vh - 72px);
-          padding: 28px 36px;
-          color: var(--panel-contrast);
-        }
-        .menu-content {
-          max-width: 1200px;
-          margin: 0 auto;
-        }
-
-        .menu-content h1 {
-          font-family: 'Playfair Display', serif;
-          font-size: 28px;
-          color: #e8c97a;
-          margin: 0 0 18px;
-        }
-
-        .product-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-          gap: 20px;
-        }
-
-        .product-card {
-          background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-          border: 0.5px solid rgba(232,201,122,0.08);
-          border-radius: 12px;
-          padding: 14px;
-          box-shadow: 0 8px 28px rgba(0,0,0,0.45);
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          align-items: center;
-          text-align: center;
-        }
-
-        .product-card img {
-          width: 100%;
-          height: 140px;
-          object-fit: cover;
-          border-radius: 8px;
-          border: 0.5px solid rgba(232,201,122,0.06);
-        }
-
-        .product-card h3 {
-          margin: 6px 0 0;
-          font-size: 16px;
-          color: rgba(255,255,255,0.92);
-          font-weight: 600;
-        }
-
-        .product-card p {
-          margin: 6px 0 10px;
-          font-size: 13px;
-          color: rgba(232,201,122,0.6);
-          min-height: 36px;
-        }
-
-        .product-footer {
-          width: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 12px;
-        }
-
-        .price {
-          font-weight: 700;
-          color: #e8c97a;
-          font-size: 15px;
-        }
-
-        .btn-add {
-          padding: 8px 12px;
-          background: linear-gradient(135deg, #e8c97a, #f0d88e);
-          border: none;
-          border-radius: 8px;
-          color: #0f0c09;
-          font-weight: 600;
-          cursor: pointer;
-          transition: transform 0.12s, box-shadow 0.12s;
-        }
-
-        .btn-add:disabled {
-          background: rgba(255,255,255,0.06);
-          color: rgba(255,255,255,0.4);
-          cursor: not-allowed;
-          transform: none;
-        }
-
-        .btn-add:hover:not(:disabled) {
-          transform: translateY(-2px);
-          box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-        }
-
-        @media (max-width: 640px) {
-          .menu-container { padding: 20px 16px; }
-          .product-card img { height: 120px; }
-          .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-          .btn-add { padding: 8px 10px; font-size: 13px; }
-        }
-
-        /* Leaxie overrides: product cards use sign-in beige panel */
-        .product-card { background: var(--panel) !important; color: var(--text-dark) !important; border: 0.5px solid var(--panel-border) !important; }
-        .product-card h3, .product-card p { color: var(--text-dark) !important; }
-        .product-card img { border: 0.5px solid var(--panel-border) !important; }
-      `}</style>
-
-      <div className="menu-container">
-        <div className="menu-content">
-          <div className="ritual-section-heading"><div><p className="coffee-eyebrow">FIND YOUR FAVORITE</p><h2>{embedded ? 'A cup of something good.' : 'Our Menu'}</h2></div><span className="ritual-menu-note">Your next little pleasure ↓</span></div>
-        <div className="menu-tools"><input type="search" aria-label="Search menu" placeholder="Find your favorite coffee or treat…" value={search} onChange={e => setSearch(e.target.value)} /><p role="status">{visibleProducts.length} items</p></div>
-        {error ? <div className="menu-feedback" role="alert"><p>We couldn't load the menu. Please try again.</p><button className="btn-primary" onClick={() => refetch()}>Try again</button></div> : visibleProducts.length === 0 ? <div className="menu-feedback"><p>{search ? 'No matches. Try another name.' : 'The menu is being prepared. Please check back soon.'}</p>{search && <button className="btn-primary" onClick={() => setSearch('')}>Clear search</button>}</div> : null}
-        <div className="product-grid">
-          {visibleProducts.map((product) => {
-            const stock = product.stock ?? product.inventory ?? product.quantity_available ?? null;
-            const outOfStock = stock != null ? stock <= 0 : product.status === 'out_of_stock';
-            return (
-              <div key={product.id} className="product-card">
-                <div className="ritual-product-image"><CafeImage src={product.image_url} alt={product.image_url ? product.name : `Illustrative coffee image; photo unavailable for ${product.name}`} />{!product.image_url && <small>Illustrative image</small>}</div>
-                <h3>{product.name}</h3>
-                <p>{product.description}</p>
-                <div style={{ fontSize: 13, color: 'rgba(232,201,122,0.6)', marginBottom: 6 }}>
-                  Stock: {stock == null ? 'N/A' : stock}
-                </div>
-                <div className="product-footer">
-                  <span className="price">{formatCurrencyPHP(product.price)}</span>
-                  <button 
-                    onClick={() => handleAddToCart(product)}
-                    className={`btn-add${addedId === product.id ? ' just-added' : ''}`}
-                    aria-label={`${outOfStock ? 'Out of stock:' : addedId === product.id ? 'Added:' : 'Add to cart:'} ${product.name}`}
-                    disabled={outOfStock}
-                  >
-                    {outOfStock ? 'Out of Stock' : addedId === product.id ? '✓ Added' : '+ Add to Cart'}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        </div>
-      </div>
-    </>
-  );
-};
-
-export default Menu;
+  const buyNow = product => {
+    if (addToCart(product)) navigate('/checkout');else toast.error(t('You’ve reached the available quantity. Please check your bag.'));
+  };
+  return <div className={`cafe-menu-section${embedded ? ' is-embedded' : ''}`}>
+    <div className="cafe-section-title"><div><p className="cafe-kicker">{t("A LITTLE SOMETHING TO LOOK FORWARD TO")}</p><h2>{embedded ? <>{t("Good things.")}<br /><em>{t("By the cup.")}</em></> : <>{t("Find your")}<br /><em>{t("next favorite.")}</em></>}</h2></div><p>{t("Made for your coffee moment.")}<br />{t("Choose a favorite. We’ll take it from here.")}</p></div>
+    <div className="cafe-menu-toolbar"><div className="cafe-category-list" role="group" aria-label={t("Filter menu")}>{categories.map(([key, label]) => <button key={key} aria-pressed={category === key} onClick={() => update('category', key)}>{t(label)}</button>)}</div><div className="cafe-menu-search"><FiSearch aria-hidden="true" /><input type="search" name="q" aria-label={t("Search menu")} placeholder={t("Find a little something…")} value={search} onChange={e => update('q', e.target.value)} />{search && <button aria-label={t("Clear search")} onClick={() => update('q', '')}><FiX aria-hidden="true" /></button>}</div></div>
+    <div className="cafe-menu-meta" role="status">{isLoading ? t('Getting the menu ready…') : error ? t('Menu temporarily unavailable') : t('{count} favorites to explore', {count:visible.length})}<span>{t("Dine in · Pick up · Delivery")}</span></div>
+    {isLoading && <div className="cafe-product-grid" aria-hidden="true">{[1, 2, 3, 4].map(n => <div key={n} className="cafe-product-skeleton" />)}</div>}
+    {error ? <div className="cafe-menu-empty" role="alert"><h3>{t("A small pause at the counter.")}</h3><p>{t("We couldn’t load the menu. Please try again in a moment.")}</p><button className="cafe-button" onClick={() => refetch()}>{t("Reload the menu ↻")}</button></div> : !isLoading && !visible.length ? <div className="cafe-menu-empty"><h3>{search || category !== 'all' ? t('Let’s find something else.') : t('Something good is on its way.')}</h3><p>{search || category !== 'all' ? t('Try another name or explore the full menu.') : t('The menu isn’t available yet. Please check back soon.')}</p>{(search || category !== 'all') && <button className="cafe-button" onClick={() => setParams({}, {
+        replace: true,
+        preventScrollReset: true
+      })}>{t("See all favorites")}</button>}</div> : null}
+    <div className="cafe-product-grid">{visible.map(product => {
+        const stock = product.stock ?? product.inventory ?? product.quantity_available;
+        const unavailable = product.status === 'out_of_stock' || stock != null && stock <= 0;
+        const [fallbackSrc, fallbackPosition] = illustrativePhoto(product.name);
+        return <article className={`cafe-product-card${unavailable ? ' is-unavailable' : ''}`} key={product.id} data-reveal><div className="cafe-product-photo"><CafeImage src={product.image_url} fallbackSrc={fallbackSrc} style={{
+              objectPosition: product.image_url ? undefined : fallbackPosition
+            }} alt={product.image_url ? product.name : `Illustrative coffee photograph for ${product.name}`} /><span className="cafe-product-status">{unavailable ? t('Taking a little break') : t('On the menu')}</span>{!product.image_url && <small>{t("Illustrative photo")}</small>}</div><div className="cafe-product-title"><h3>{product.name}</h3><span>{formatCurrency(product.price)}</span></div><p>{product.description || t('A little something for your next coffee moment.')}</p><div className="cafe-product-bottom"><span>{unavailable ? t('Currently unavailable') : t('Available to order')}</span><div className="cafe-product-actions"><button aria-label={t(unavailable?'Unavailable: {name}':'Add to bag: {name}',{name:product.name})} className={addedId === product.id ? 'is-added' : ''} disabled={unavailable} onClick={() => add(product)}>{addedId === product.id ? <FiCheck aria-hidden="true" /> : <FiPlus aria-hidden="true" />}<span>{unavailable ? t('Sold out') : addedId === product.id ? t('Added') : t('Add to bag')}</span></button><button className="cafe-buy-now" aria-label={t('Buy now: {name}',{name:product.name})} disabled={unavailable} onClick={() => buyNow(product)}>{t("Buy now")}<span aria-hidden="true">↗</span></button></div></div></article>;
+      })}</div>
+    {embedded && <div className="cafe-menu-end"><span>{t("A familiar favorite or something new?")}</span><Link className="cafe-underlink" to="/menu">{t("Explore the full menu ↗")}</Link></div>}
+  </div>;
+}

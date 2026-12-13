@@ -4,7 +4,7 @@ const helmet = require('helmet');
 const compression = require('compression');
 const path = require('path');
 const authRoutes = require('./routes/authRoutes');
-const debugRoutes = require('./routes/debugRoutes');
+
 const productRoutes = require('./routes/productRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const staffRoutes = require('./routes/staffRoutes');
@@ -13,10 +13,12 @@ const { errorMiddleware } = require('./middleware/errorMiddleware');
 const { authLimiter, apiLimiter } = require('./middleware/rateLimiter');
 
 const app = express();
+app.use('/uploads/payment-proofs', (req,res)=>res.sendStatus(404));
 if (process.env.LOCAL_REST_URL) {
-  app.use('/uploads', express.static(process.env.UPLOAD_DIR || '/app/uploads', { dotfiles: 'deny', setHeaders(res) { res.setHeader('X-Content-Type-Options', 'nosniff'); } }));
+  app.use('/uploads/product-images', express.static(path.join(process.env.UPLOAD_DIR || '/app/uploads','product-images'), { dotfiles: 'deny', setHeaders(res) { res.setHeader('X-Content-Type-Options', 'nosniff'); } }));
 }
 
+app.use('/uploads', (req,res)=>res.sendStatus(404));
 // Gzip compression for faster responses
 app.use(compression());
 
@@ -79,13 +81,14 @@ app.use('/api/v1/products', productRoutes);
 app.use('/api/v1/orders', orderRoutes);
 app.use('/api/v1/staff', staffRoutes);
 app.use('/api/v1/reports', reportRoutes);
+app.use('/api/v1/shipping', require('./routes/shippingRoutes'));
 
 // Debug routes (connectivity checks)
 // Mount debug routes under both /api/debug and /api/v1/debug so they remain
 // accessible after the /api -> /api/v1 rewrite. These are intended for
 // operational checks only and can be removed in production.
-app.use('/api/debug', debugRoutes);
-app.use('/api/v1/debug', debugRoutes);
+
+
 
 // API Documentation endpoint
 app.get('/api/docs', (req, res) => {

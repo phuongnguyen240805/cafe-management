@@ -33,9 +33,13 @@ const schemas = {
       product_id: Joi.string().uuid().required(),
       quantity: Joi.number().integer().min(1).required(),
       price: Joi.number().min(0).required(),
-    })).min(1).required(),
+    })).min(1).max(30).required(),
     total_amount: Joi.number().min(0).required(),
-    payment_method: Joi.string().valid('Cash', 'GCash', 'Maya', 'Card', 'Cash on Delivery').required(),
+    payment_method: Joi.string().valid('Cash', 'Techcombank', 'Cash on Delivery').required(),
+    province_id: Joi.number().integer().positive(),
+    ward_id: Joi.number().integer().positive(),
+    address_line: Joi.string().trim().max(500),
+    shipping_quote_id: Joi.string().uuid(),
     order_type: Joi.string().valid('Pickup', 'Delivery', 'Dine-in').default('Pickup'),
     address: Joi.when('order_type', {
       is: 'Delivery',
@@ -44,7 +48,7 @@ const schemas = {
     }),
     landmark: Joi.when('order_type', {
       is: 'Delivery',
-      then: Joi.string().min(1).required(),
+      then: Joi.string().allow('', null),
       otherwise: Joi.string().allow('', null)
     }),
     contact_number: Joi.when('order_type', {

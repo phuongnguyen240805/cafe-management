@@ -1,12 +1,8 @@
-export function formatCurrencyPHP(amount) {
-  const num = Number(amount);
-  const safe = Number.isFinite(num) ? num : 0;
-  return new Intl.NumberFormat('en-PH', {
-    style: 'currency',
-    currency: 'PHP',
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(safe);
+export function formatCurrency(amount, currency = 'VND') {
+  const number = Number(amount);
+  const language = document.documentElement.lang === 'en' ? 'en-GB' : 'vi-VN';
+  return new Intl.NumberFormat(language, {style:'currency',currency:currency || 'VND',minimumFractionDigits:currency==='PHP'?2:0,maximumFractionDigits:currency==='PHP'?2:0}).format(Number.isFinite(number)?number:0);
 }
-
-export default formatCurrencyPHP;
+// Compatibility export; new prices are VND. Historical order views pass their currency.
+export const formatCurrencyPHP = formatCurrency;
+export default formatCurrency;

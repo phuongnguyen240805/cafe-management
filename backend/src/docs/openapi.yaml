@@ -205,7 +205,7 @@ components:
           type: number
         payment_method:
           type: string
-          enum: [Cash, GCash, Maya, Card, Cash on Delivery]
+          enum: [Cash, Techcombank, Cash on Delivery]
         order_type:
           type: string
           enum: [Pickup, Delivery, Dine-in]

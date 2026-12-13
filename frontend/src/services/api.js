@@ -21,9 +21,9 @@ API.interceptors.response.use(
   (res) => res,
   (err) => {
     const status = err?.response?.status;
-    if (status === 401) {
+    if (status === 401 && !['/auth/login','/auth/register','/auth/me'].includes(err.config?.url)) {
       try {
-        localStorage.removeItem('token');
+        localStorage.removeItem('token');localStorage.removeItem('user');
       } catch (e) {}
       toast.error('Session expired or unauthorized. Please log in.');
       // redirect to login page

@@ -15,7 +15,7 @@ const getSalesReport = async (req, res, next) => {
     let query = supabase
       .from('orders')
       .select('total_amount, created_at')
-      .eq('status', 'Completed');
+      .eq('status', 'Completed').eq('currency', 'VND');
 
     if (start_date) {
       query = query.gte('created_at', start_date);
@@ -27,7 +27,7 @@ const getSalesReport = async (req, res, next) => {
     const { data, error } = await query;
     if (error) throw error;
 
-    const totalSales = data.reduce((sum, order) => sum + order.total_amount, 0);
+    const totalSales = data.reduce((sum, order) => sum + Number(order.total_amount), 0);
     const orderCount = data.length;
 
     const result = {

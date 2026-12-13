@@ -1,245 +1,244 @@
-import React, { useState, useContext, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { CartContext } from '../../context/CartContext';
+import { useTranslation } from '../../i18n/Language';
 import API from '../../services/api';
 import toast from 'react-hot-toast';
-import formatCurrencyPHP from '../../utils/currency';
+import formatCurrency from '../../utils/currency';
+import {AuthContext} from '../../context/AuthContext';
 import { queryClient } from '../../lib/queryClient';
-
-const DELIVERY_FEE = 35; // Fixed delivery fee in PHP
-
-const Checkout = () => {
-  const { cart, totalAmount, clearCart } = useContext(CartContext);
-  const [customerName, setCustomerName] = useState('');
-  const [orderType, setOrderType] = useState('Pickup');
-  const [tableNumber, setTableNumber] = useState('');
-  const [address, setAddress] = useState('');
-  const [landmark, setLandmark] = useState('');
-  const [contactNumber, setContactNumber] = useState('');
-  const [notes, setNotes] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('Cash');
-  const [paymentReference, setPaymentReference] = useState('');
-  const [paymentProofFile, setPaymentProofFile] = useState(null);
+import BankTransferQR from '../../components/common/BankTransferQR';
+export default function Checkout() {
+  const {
+    t,
+    locale
+  } = useTranslation();
+  const {
+    cart,
+    totalAmount,
+    clearCart
+  } = useContext(CartContext);
+  const {user}=useContext(AuthContext);
   const navigate = useNavigate();
-
-  // Adjust payment method when order type changes
+  const [transferReference] = useState(() => 'LEAXIE ' + crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase());
+  const [form, setForm] = useState({
+    customer_name: user?.name || '',
+    order_type: 'Pickup',
+    contact_number: '',
+    address_line: '',
+    province_id: '',
+    ward_id: '',
+    table_number: '',
+    notes: '',
+    landmark: '',
+    payment_method: 'Cash',
+    payment_reference: ''
+  });
+  const [proof, setProof] = useState(null),
+    [quote, setQuote] = useState(null),
+    [quoteError, setQuoteError] = useState(''),
+    [quoting, setQuoting] = useState(false),
+    [submitting, setSubmitting] = useState(false),
+    [submitError, setSubmitError] = useState(''),
+    [clock, setClock] = useState(Date.now());
+  const formRef = useRef(null);
+  const delivery = form.order_type === 'Delivery';
+  const {
+    data: config
+  } = useQuery({
+    queryKey: ['shipping-config'],
+    queryFn: async () => (await API.get('/shipping/config')).data,
+    retry: false
+  });
+  const provinces = useQuery({
+    queryKey: ['provinces'],
+    queryFn: async () => (await API.get('/shipping/provinces')).data,
+    enabled: delivery,
+    retry: false,
+    staleTime: 3600000
+  });
+  const wards = useQuery({
+    queryKey: ['wards', form.province_id],
+    queryFn: async () => (await API.get('/shipping/wards', {
+      params: {
+        province_id: form.province_id
+      }
+    })).data,
+    enabled: delivery && Boolean(form.province_id),
+    retry: false,
+    staleTime: 3600000
+  });
+  const items = useMemo(() => cart.map(i => ({
+    product_id: i.id,
+    quantity: i.quantity
+  })), [cart]);
+  const quoteBody = {
+    customer_name: form.customer_name,
+    contact_number: form.contact_number,
+    address_line: form.address_line,
+    province_id: Number(form.province_id),
+    ward_id: Number(form.ward_id),
+    payment_method: form.payment_method,
+    items
+  };
+  const quoteKey = JSON.stringify({
+    ...quoteBody,
+    prices: cart.map(i => i.price)
+  });
+  const validQuote = quote?.key === quoteKey && Date.parse(quote.expires_at) > clock;
+  const fee = delivery && validQuote ? quote.fee : 0;
+  const set = (key, value) => {
+    setForm(previous => ({
+      ...previous,
+      [key]: value,
+      ...(key === 'province_id' ? {
+        ward_id: ''
+      } : {}),
+      ...(key === 'order_type' && previous.payment_method !== 'Techcombank' ? {
+        payment_method: value === 'Delivery' ? 'Cash on Delivery' : 'Cash'
+      } : {})
+    }));
+    setQuoteError('');
+    setSubmitError('');
+  };
   useEffect(() => {
-    if (orderType === 'Dine-in' || orderType === 'Pickup') {
-      if (paymentMethod === 'Cash on Delivery') {
-        setPaymentMethod('Cash');
-      }
-    } else if (orderType === 'Delivery') {
-      if (paymentMethod === 'Cash') {
-        setPaymentMethod('Cash on Delivery');
-      }
+    const timer = setInterval(() => setClock(Date.now()), 10000);
+    return () => clearInterval(timer);
+  }, []);
+  const [quoteRetry, setQuoteRetry] = useState(0);
+  const quoteExpired = Boolean(quote?.key === quoteKey && Date.parse(quote.expires_at) <= clock);
+  const quoteReady = Boolean(cart.length && form.customer_name.trim() && /^(0\d{9}|\+84\d{9})$/.test(form.contact_number) && form.province_id && form.ward_id && form.address_line.trim().length >= 3);
+  useEffect(() => {
+    if (!delivery || !config?.configured || !quoteReady) {
+      setQuoting(false);
+      setQuoteError('');
+      return;
     }
-  }, [orderType]);
-
-  // Calculate total with delivery fee
-  const calculateTotal = () => {
-    let total = totalAmount;
-    if (orderType === 'Delivery') {
-      total += DELIVERY_FEE;
+    if (validQuote) {
+      setQuoting(false);
+      setQuoteError('');
+      return;
     }
-    return total;
-  };
-
-  const handleCheckout = async (e) => {
-    e.preventDefault();
-    if (cart.length === 0) return;
-
+    let active = true;
+    const controller = new AbortController();
+    setQuoting(true);
+    setQuoteError('');
+    const timer = setTimeout(async () => {
+      try {
+        const { data } = await API.post('/shipping/quote', quoteBody, { signal: controller.signal });
+        if (!active) return;
+        setQuote({ ...data, key: quoteKey });
+        setClock(Date.now());
+      } catch (error) {
+        if (active && !controller.signal.aborted) setQuoteError(error.response?.data?.message || 'Unable to calculate shipping. Please try again.');
+      } finally {
+        if (active) setQuoting(false);
+      }
+    }, 700);
+    return () => { active = false; clearTimeout(timer); controller.abort(); };
+    // The serialized key covers all recipient, payment, item and price inputs.
+    // Quote expiry and an explicit retry trigger a fresh request without retry loops.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quoteKey, delivery, config?.configured, quoteReady, quoteRetry, quoteExpired]);
+  async function submit(event) {
+    event.preventDefault();
+    if (submitting || !cart.length) return;
+    if (delivery && !validQuote) {
+      setSubmitError(t('Calculate a valid shipping quote before placing your order.'));
+      return;
+    }
+    if (form.payment_method === 'Techcombank' && !form.payment_reference.trim() && !proof) {
+      setSubmitError(t('Enter a transfer reference or attach your payment proof.'));
+      return;
+    }
+    setSubmitting(true);
+    setSubmitError('');
     try {
-      if (cart.length === 0) return;
-
-      const items = cart.map(item => ({
-        product_id: item.id,
-        quantity: item.quantity,
-        price: item.price
-      }));
-
-      // Use FormData if there's a file or to support multipart fields
-      const formData = new FormData();
-      formData.append('customer_name', customerName);
-      formData.append('items', JSON.stringify(items));
-      formData.append('total_amount', calculateTotal());
-      formData.append('payment_method', paymentMethod);
-      formData.append('order_type', orderType);
-      formData.append('delivery_fee', orderType === 'Delivery' ? DELIVERY_FEE : 0);
-      if (orderType === 'Dine-in') formData.append('table_number', tableNumber);
-      if (orderType === 'Delivery') {
-        formData.append('address', address);
-        formData.append('landmark', landmark);
-        formData.append('contact_number', contactNumber);
-        formData.append('notes', notes);
-      }
-      if (paymentReference) formData.append('payment_reference', paymentReference);
-      if (paymentProofFile) formData.append('payment_proof', paymentProofFile);
-
-      const res = await API.post('/orders', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
+      const data = new FormData();
+      Object.entries(form).forEach(([key, value]) => {
+        if (value !== '') data.append(key, value);
       });
-
-      const createdOrder = res.data;
-      toast.success('Order placed successfully!');
+      data.append('items', JSON.stringify(cart.map(i => ({
+        product_id: i.id,
+        quantity: i.quantity,
+        price: i.price
+      }))));
+      data.append('total_amount', String(totalAmount + fee));
+      data.append('delivery_fee', String(fee));
+      if (delivery) {
+        data.append('address', quote.address);
+        data.append('shipping_quote_id', quote.id);
+      }
+      if (proof) data.append('payment_proof', proof);
+      const response = await API.post('/orders', data);
       clearCart();
-      // Ensure menu/products data is refreshed to reflect reduced stock
-      try { queryClient.invalidateQueries(['products']); } catch (e) { console.warn('Failed to invalidate products query', e); }
-      // Navigate to track page with order number
-      if (createdOrder && createdOrder.order_number) {
-        navigate(`/track/${createdOrder.order_number}`);
-      } else {
-        navigate('/');
-      }
-    } catch (err) {
-      console.error(err);
-      // Check for stock validation errors
-      if (err.response?.data?.out_of_stock?.length > 0) {
-        const outOfStock = err.response.data.out_of_stock;
-        const names = outOfStock.map(o => o.name || o.product_id).join(', ');
-        toast.error(`Out of stock: ${names}`);
-      } else if (err.response?.data?.insufficient_stock?.length > 0) {
-        const insufficient = err.response.data.insufficient_stock;
-        const messages = insufficient.map(i => `${i.name}: ${i.message}`).join(', ');
-        toast.error(`Insufficient stock: ${messages}`);
-      } else {
-        toast.error('Failed to place order');
-      }
+      queryClient.invalidateQueries({
+        queryKey: ['products']
+      });
+      toast.success(t('Order placed successfully!'));
+      navigate(`/orders/${response.data.order_number}`);
+    } catch (error) {
+      setSubmitError(t(error.response?.data?.message || 'Failed to place order. Please try again.'));
+    } finally {
+      setSubmitting(false);
     }
-  };
-
-  return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
-
-        .checkout-container {
-          min-height: calc(100vh - 72px);
-          padding: 28px 36px;
-          background: linear-gradient(180deg,var(--bg-900) 0%, var(--bg-800) 100%);
-          color: var(--panel-contrast);
-          font-family: 'DM Sans', sans-serif;
-        }
-        .checkout-content {
-          max-width: 800px;
-          margin: 0 auto;
-        }
-
-        .checkout-content h1 { font-family: 'Playfair Display', serif; color: #e8c97a; margin-bottom: 12px; }
-
-        .checkout-form { width: 100%; box-sizing: border-box; background: rgba(255,255,255,0.02); padding: 24px; border-radius: 12px; border: 0.5px solid rgba(232,201,122,0.06); }
-
-        .form-group { margin-bottom: 14px; display:flex; flex-direction:column; gap:8px; }
-        .form-group label { font-size: 12px; color: rgba(232,201,122,0.7); text-transform: uppercase; letter-spacing: 0.12em; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 0.5px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); color: rgba(255,255,255,0.92); }
-
-        .order-summary { margin: 16px 0; font-weight: 700; color: #e8c97a; }
-
-        .btn-primary { width: 100%; padding: 14px 18px; background: linear-gradient(135deg,#e8c97a,#f0d88e); color:#0f0c09; border-radius:10px; border:none; cursor:pointer; font-weight:700; text-transform: uppercase; letter-spacing: 0.05em;}
-
-        @media (max-width:640px){ 
-          .checkout-container{padding:20px 16px;} 
-          .checkout-form{padding:16px;} 
-        }
-
-        /* Leaxie overrides: checkout form uses sign-in beige panel */
-        .checkout-form { background: var(--panel) !important; color: var(--text-dark) !important; border: 0.5px solid var(--panel-border) !important; }
-        .checkout-form label, .checkout-form .order-summary { color: var(--text-dark) !important; }
-        /* Force input/select/textarea text to dark for readability */
-        .checkout-form input, .checkout-form select, .checkout-form textarea { color: #111827 !important; }
-      `}</style>
-
-      <div className="checkout-container">
-        <div className="checkout-content">
-          <h2>Checkout</h2>
-        <form onSubmit={handleCheckout} className="checkout-form">
-          <div className="form-group">
-            <label>Customer Name</label>
-            <input 
-              type="text" 
-              value={customerName} 
-              onChange={(e) => setCustomerName(e.target.value)} 
-              required 
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Order Type</label>
-            <select value={orderType} onChange={(e) => setOrderType(e.target.value)}>
-              <option value="Pickup">Pickup</option>
-              <option value="Dine-in">Dine-in</option>
-              <option value="Delivery">Delivery</option>
-            </select>
-          </div>
-
-          {orderType === 'Dine-in' && (
-            <div className="form-group">
-              <label>Table Number</label>
-              <input type="text" value={tableNumber} onChange={(e) => setTableNumber(e.target.value)} required />
-            </div>
-          )}
-
-          {orderType === 'Delivery' && (
-            <>
-              <div className="form-group">
-                <label>Contact Number</label>
-                <input type="text" value={contactNumber} onChange={(e) => setContactNumber(e.target.value)} required />
-              </div>
-              <div className="form-group">
-                <label>Complete Address</label>
-                <input type="text" value={address} onChange={(e) => setAddress(e.target.value)} required />
-              </div>
-              <div className="form-group">
-                <label>Landmark</label>
-                <input type="text" value={landmark} onChange={(e) => setLandmark(e.target.value)} required />
-              </div>
-              <div className="form-group">
-                <label>Notes (optional)</label>
-                <textarea value={notes} onChange={(e) => setNotes(e.target.value)} />
-              </div>
-            </>
-          )}
-
-          <div className="form-group">
-            <label>Payment Method</label>
-            <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
-              {orderType === 'Delivery' ? (
-                <option value="Cash on Delivery">Cash on Delivery</option>
-              ) : (
-                <option value="Cash">Cash</option>
-              )}
-              <option value="GCash">GCash</option>
-              <option value="Maya">Maya</option>
-              <option value="Card">Card</option>
-            </select>
-          </div>
-
-          {(paymentMethod === 'GCash' || paymentMethod === 'Maya' || paymentMethod === 'Card') && (
-            <div className="form-group">
-              <label>Reference Number</label>
-              <input type="text" value={paymentReference} onChange={(e) => setPaymentReference(e.target.value)} required />
-            </div>
-          )}
-
-          {(paymentMethod === 'GCash' || paymentMethod === 'Maya') && (
-            <div className="form-group">
-              <label>Upload Payment Screenshot</label>
-              <input type="file" accept="image/*" onChange={(e) => setPaymentProofFile(e.target.files[0])} required />
-            </div>
-          )}
-          <div className="order-summary">
-            <h3>Order Total: {formatCurrencyPHP(calculateTotal())}</h3>
-            {orderType === 'Delivery' && (
-              <small style={{ display: 'block', color: 'rgba(232,201,122,0.7)', marginTop: 4 }}>
-                (Includes delivery fee: {formatCurrencyPHP(DELIVERY_FEE)})
-              </small>
-            )}
-          </div>
-          <button type="submit" className="btn-primary">Place Order</button>
-        </form>
-        </div>
-      </div>
-    </>
-  );
-};
-
-export default Checkout;
+  }
+  const field = (name, label, props = {}) => <div className="form-group"><label htmlFor={`checkout-${name}`}>{t(label)}</label><input id={`checkout-${name}`} name={name} value={form[name]} onChange={e => set(name, e.target.value)} {...props} /></div>;
+  if (!cart.length) return <div className="checkout-empty"><h2>{t('Your bag is waiting for something good.')}</h2><p>{t('Choose a favorite from the menu before checking out.')}</p><Link className="cafe-button" to="/menu">{t('Explore the menu')}</Link></div>;
+  return <div className="checkout-container checkout-modern"><form ref={formRef} className="checkout-form" onSubmit={submit}><div className="checkout-main-fields">
+    <section className="checkout-step"><p className="cafe-kicker">01 / {t('YOUR DETAILS')}</p><h2>{t('Make this order yours.')}</h2>{field('customer_name', 'Customer name', {
+            required: true,
+            autoComplete: 'name',
+            maxLength: 255
+          })}{field('contact_number', 'Phone number', {
+            type: 'tel',
+            autoComplete: 'tel',
+            required: delivery,
+            pattern: '(0[0-9]{9}|\\+84[0-9]{9})',
+            placeholder: '0901234567'
+          })}</section>
+    <section className="checkout-step"><p className="cafe-kicker">02 / {t('HOW TO ENJOY')}</p><fieldset className="checkout-choice"><legend>{t('Order type')}</legend>{[['Pickup', 'Pickup'], ['Dine-in', 'Dine-in'], ['Delivery', 'Delivery']].map(([value, label]) => <label key={value} className={form.order_type === value ? 'is-selected' : ''}><input type="radio" name="order_type" value={value} checked={form.order_type === value} onChange={() => set('order_type', value)} />{t(label)}</label>)}</fieldset>
+    {form.order_type === 'Dine-in' && field('table_number', 'Table number', {
+            required: true,
+            maxLength: 30
+          })}
+    {delivery && <div className="checkout-delivery-fields"><div className="checkout-address-grid"><div className="form-group"><label htmlFor="checkout-province">{t('Province / City')}</label><select id="checkout-province" required value={form.province_id} disabled={provinces.isLoading} onChange={e => set('province_id', e.target.value)}><option value="">{t(provinces.isLoading ? 'Loading addresses…' : 'Select province / city')}</option>{provinces.data?.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></div><div className="form-group"><label htmlFor="checkout-ward">{t('Ward / Commune')}</label><select id="checkout-ward" required value={form.ward_id} disabled={!form.province_id || wards.isLoading} onChange={e => set('ward_id', e.target.value)}><option value="">{t(wards.isLoading ? 'Loading addresses…' : 'Select ward / commune')}</option>{wards.data?.map(w => <option key={w.id} value={w.id}>{w.name}</option>)}</select></div></div>
+    {(provinces.isError || wards.isError) && <div role="alert" className="checkout-alert">{t('Address list unavailable. Please retry.')} <button type="button" onClick={() => {
+                provinces.refetch();
+                if (form.province_id) wards.refetch();
+              }}>{t('Retry')}</button></div>}
+    {field('address_line', 'Street address', {
+              required: true,
+              autoComplete: 'street-address',
+              maxLength: 500,
+              placeholder: t('House number, street, building…')
+            })}
+    {field('landmark', 'Landmark (optional)', {
+              maxLength: 255
+            })}
+    <div className="checkout-shipping"><strong>{t("GHN ·")}{t('Shipping estimate')}</strong><p>{t('Fee and delivery date are estimated from your address and package size.')}</p>{config?.configured === false ? <p role="status">{t('GHN is not configured. Delivery will be available after the café connects its shop. You can choose pickup or dine-in.')}</p> : <p role="status" aria-live="polite">{t(quoting ? 'Calculating shipping automatically…' : validQuote ? 'Shipping estimate is up to date.' : 'Shipping is calculated automatically once your recipient and address details are complete.')}</p>}{quoteError && <div role="alert" className="checkout-error"><p>{t(quoteError)}</p><button type="button" className="cafe-button" disabled={quoting} onClick={() => setQuoteRetry(previous => previous + 1)}>{t('Retry shipping estimate')}</button></div>}{delivery && validQuote && <div className="checkout-quote" role="status"><strong>{formatCurrency(quote.fee)}</strong><p>{t('Estimated delivery')}: {new Intl.DateTimeFormat(locale, {
+                    dateStyle: 'medium',
+                    timeZone: 'Asia/Ho_Chi_Minh'
+                  }).format(new Date(quote.expected_delivery_time))}</p><small>{t('Based on estimated packing. Final carrier handling may vary.')}</small></div>}{quote && !validQuote && !quoting && !quoteError && <p role="status">{t('Complete your updated details to refresh the shipping estimate.')}</p>}</div></div>}
+    <div className="form-group"><label htmlFor="checkout-notes">{t('Notes (optional)')}</label><textarea id="checkout-notes" name="notes" maxLength={1000} value={form.notes} onChange={e => set('notes', e.target.value)} /></div></section>
+    <section className="checkout-step"><p className="cafe-kicker">03 / {t('PAYMENT')}</p><fieldset className="checkout-choice checkout-payment"><legend>{t('Payment method')}</legend>{[[delivery ? 'Cash on Delivery' : 'Cash', delivery ? 'COD — Pay on delivery' : 'Cash — Pay at the café'], ['Techcombank', 'Techcombank transfer']].map(([value, label]) => <label key={value} className={form.payment_method === value ? 'is-selected' : ''}><input type="radio" name="payment_method" value={value} checked={form.payment_method === value} onChange={() => set('payment_method', value)} />{t(label)}</label>)}</fieldset>
+    {form.payment_method === 'Techcombank' ? <div className="checkout-bank"><span>{t("TECHCOMBANK")}</span><h3>{t("LEAXIE COFE")}</h3><div className="checkout-bank-account"><strong>90398838675</strong><button type="button" onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText('90398838675');
+                  toast.success(t('Account number copied'));
+                } catch {
+                  toast.error(t('Please copy the account number manually.'));
+                }
+              }}>{t('Copy')}</button></div><p>{t('Transfer the order total. Staff will verify the transfer before preparing your order.')}</p><BankTransferQR amount={totalAmount + fee} reference={transferReference} ready={!delivery || (validQuote && !quoting)} />{field('payment_reference', 'Transfer reference', {
+              maxLength: 255
+            })}<div className="form-group"><label htmlFor="checkout-proof">{t('Payment proof (optional if you have a reference)')}</label><input id="checkout-proof" type="file" accept="image/jpeg,image/png,image/webp" onChange={e => {
+                const file = e.target.files[0];
+                if (file && file.size > 8 * 1024 * 1024) {
+                  toast.error(t('Image must be under 8 MB.'));
+                  e.target.value = '';
+                  setProof(null);
+                } else setProof(file || null);
+              }} /></div></div> : <p className="checkout-payment-note">{t('Pay when you receive your order. The order remains unpaid until staff confirms collection.')}</p>}</section>
+    </div><aside className="checkout-summary"><p className="cafe-kicker">{t('YOUR LITTLE PLEASURES')}</p><h2>{t('Order summary')}</h2><div className="checkout-summary-items">{cart.map(item => <div key={item.id}><span>{item.quantity}{t("×")}{item.name}</span><strong>{formatCurrency(item.price * item.quantity)}</strong></div>)}</div><div className="checkout-summary-row"><span>{t('Subtotal')}</span><strong>{formatCurrency(totalAmount)}</strong></div><div className="checkout-summary-row"><span>{t('Delivery fee')}</span><strong>{delivery ? validQuote ? formatCurrency(fee) : t('Awaiting quote') : formatCurrency(0)}</strong></div><div className="checkout-total"><span>{t('Total')}</span><strong>{delivery && !validQuote ? '—' : formatCurrency(totalAmount + fee)}</strong></div>{submitError && <p role="alert" className="checkout-error">{submitError}</p>}<button type="submit" className="cafe-button" disabled={submitting || delivery && !validQuote}>{t(submitting ? 'Placing order…' : 'Place order')} <span aria-hidden="true">↗</span></button><Link className="cafe-underlink" to="/cart">{t('Back to your bag')}</Link><p className="checkout-summary-note">{t('Review your details before placing the order. Your order will be saved in My purchases.')}</p></aside></form></div>;
+}

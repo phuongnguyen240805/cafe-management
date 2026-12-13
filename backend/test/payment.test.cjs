@@ -1,0 +1,14 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fakeProduct={id:'11111111-1111-4111-8111-111111111111',name:'Espresso',price:30000,stock:20,status:'available'};
+let inserted,currentOrder;
+const database={from(table){return{select(){return{in:async()=>({data:[fakeProduct]}),eq(){return{single:async()=>({data:currentOrder})};}};},insert(rows){if(table==='orders'){inserted=rows[0];return{select(){return{single:async()=>({data:{id:'test-order',...inserted}})};}};}return Promise.resolve({error:null});},update(){return{eq:async()=>({error:null})};}};}};
+const configPath=require.resolve('../src/config/supabase');require.cache[configPath]={id:configPath,filename:configPath,loaded:true,exports:database};
+const {createOrder,updateOrderStatus}=require('../src/controllers/orderController');
+const {schemas}=require('../src/middleware/validation');
+const payload={customer_name:'Test',items:[{product_id:fakeProduct.id,quantity:2,price:1}],total_amount:1,delivery_fee:999999,payment_method:'Cash',order_type:'Pickup'};
+const response=()=>({code:200,status(value){this.code=value;return this;},json(value){this.data=value;return this;}});
+test('cash order uses server prices, no pickup delivery fee, VND and unpaid collection state',async()=>{inserted=null;const res=response();await createOrder({user:{id:"customer-1",role:"customer"},validatedBody:payload},res,error=>{throw error;});assert.equal(res.code,201);assert.equal(inserted.total_amount,60000);assert.equal(inserted.delivery_fee,0);assert.equal(inserted.currency,'VND');assert.equal(inserted.payment_status,'Pending Collection');});
+test('Techcombank requires a reference or proof and remains pending verification',async()=>{let res=response();await createOrder({user:{id:"customer-1",role:"customer"},validatedBody:{...payload,payment_method:'Techcombank'}},res,error=>{throw error;});assert.equal(res.code,400);res=response();await createOrder({user:{id:"customer-1",role:"customer"},validatedBody:{...payload,payment_method:'Techcombank',payment_reference:'TEST-REF'}},res,error=>{throw error;});assert.equal(res.code,201);assert.equal(res.data.payment_status,'Pending Verification');});
+test('cannot complete COD or cash until staff records payment',async()=>{currentOrder={id:'test-order',status:'Served',payment_status:'Pending Collection',payment_method:'Cash'};const res=response();await updateOrderStatus({body:{status:'Completed'},params:{id:'test-order'}},res,error=>{throw error;});assert.equal(res.code,400);});
+test('checkout accepts configured methods and rejects old unsupported methods',()=>{for(const method of ['Techcombank','Cash','Cash on Delivery'])assert.equal(schemas.createOrder.validate({...payload,payment_method:method}).error,undefined);assert.ok(schemas.createOrder.validate({...payload,payment_method:'GCash'}).error);});

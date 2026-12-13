@@ -1,0 +1,101 @@
+/* Operations and checkout share the storefront's paper, ink and olive palette. */
+#root .cafe-language select{font:11px 'Leaxie Sans',sans-serif;border:1px solid #d5cfbf;background:#f8f5ed;color:#38422f;min-height:38px;padding:6px;border-radius:4px;cursor:pointer}
+#root .office-layout{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1600px;margin:auto;min-height:calc(100vh - 128px);background:#f3f2ec}
+#root .office-sidebar{background:#fcfaf5;border-right:1px solid #e2ddd1;padding:32px 22px;position:sticky;top:128px;align-self:start;height:calc(100dvh - 128px);overflow-y:auto}
+#root .office-profile{display:flex;gap:12px;align-items:center;padding-bottom:28px;border-bottom:1px solid #e2ddd1;margin-bottom:24px;min-width:0}
+#root .office-profile>span{width:40px;height:40px;border-radius:50%;background:#e5e8da;display:grid;place-items:center;color:#48513d;flex-shrink:0}
+#root .office-profile strong{font-size:12px;overflow-wrap:anywhere}#root .office-profile small{display:block;font-size:10px;color:#746b60;margin-top:5px}
+#root .office-sidebar nav{display:flex;flex-direction:column;gap:7px}#root .office-sidebar nav a{padding:14px 12px;font-size:12px;border-radius:6px;text-decoration:none;color:#665c4f;line-height:1.5}
+#root .office-sidebar nav a:hover{background:#eeeee3}#root .office-sidebar nav a.active{background:#48513d;color:#fffaf0}
+#root .office-sidebar-note{margin-top:55px;padding:18px 12px;border:1px solid #e2ddd1;border-radius:6px;font-size:11px;line-height:1.8;color:#70695d}#root .office-sidebar-note strong{color:#3f4934}
+#root .cafe-workspace .cafe-main{padding:32px;min-width:0;width:100%}
+#root .cafe-workspace :is(.admin-dashboard,.staff-dashboard,.admin-section){padding:0;background:none;min-height:0;color:#32271f}
+#root .cafe-workspace :is(.dashboard-header,.office-header){display:flex;justify-content:space-between;align-items:center;gap:24px;margin:0 0 30px}
+#root .cafe-workspace h1{font:400 clamp(27px,3vw,38px)/1.2 'Leaxie Serif',serif;letter-spacing:-.035em;color:#32271f;margin:10px 0}
+#root .cafe-workspace :is(.dashboard-header,.office-header) p:not(.cafe-kicker){font-size:12px;color:#766b5e;line-height:1.8;margin:0}
+#root .cafe-workspace .dashboard-grid{display:block}#root .cafe-workspace .sidebar{position:static;background:transparent;width:100%;padding:0;display:flex;gap:18px;align-items:stretch;margin-bottom:28px;border:0}
+#root .cafe-workspace .sidebar-top{display:flex;align-items:center;order:1}#root .cafe-workspace .sidebar-delivery{display:block;min-width:130px;padding:16px;background:#e3e7d8;border-radius:7px;color:#394831;font-size:12px;line-height:1.6;text-decoration:none}
+#root .cafe-workspace .stats-vertical,#root .office-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1}
+#root .office-metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px}
+#root .cafe-workspace .stat-card{background:#fcfaf5!important;border:1px solid #dedacf!important;box-shadow:none!important;border-radius:8px!important;padding:22px!important;min-width:0}
+#root .cafe-workspace .stat-card :is(p,.stat-label){font-size:11px;color:#756c60;margin:0 0 14px}
+#root .cafe-workspace .stat-card :is(strong,.stat-value){font:500 26px/1.2 'Leaxie Sans',sans-serif;color:#394831;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#root .cafe-workspace .mainpanel{min-width:0}#root .cafe-workspace .mainpanel>.admin-section,#root .cafe-workspace #team .admin-section{padding:26px;background:#fcfaf5;border:1px solid #dedacf;border-radius:8px;margin-bottom:28px}
+#root .cafe-workspace h2{font:400 25px 'Leaxie Serif',serif;color:#32271f;margin:0 0 12px}#root .cafe-workspace h3{font:400 21px 'Leaxie Serif',serif;color:#32271f;margin:0 0 20px}
+#root .cafe-workspace section>p{font-size:12px;color:#756c60;line-height:1.8;margin:0 0 25px}
+#root .office-section-title{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+#root .office-search{display:flex;flex-direction:column;gap:8px;font-size:10px;color:#756c60;min-width:160px}
+#root .cafe-workspace :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:#fffef9!important;color:#32271f!important;border:1px solid #d4cfc0!important;box-shadow:none;border-radius:5px;padding:11px 12px;min-height:44px;max-width:100%;font:12px 'Leaxie Sans',sans-serif}
+#root .cafe-workspace input::placeholder{color:#8d8274!important}#root .cafe-workspace input[type=file]{font-size:10px}
+#root .cafe-workspace .form-group{display:flex;flex-direction:column;gap:9px;margin-bottom:18px;min-width:0}
+#root .cafe-workspace .form-group label{font-size:11px;letter-spacing:0;text-transform:none;color:#574e41;font-weight:500}
+#root .cafe-workspace .product-form{padding:22px!important;background:#f1f1e8!important;border:0!important;box-shadow:none!important;border-radius:6px;margin:24px 0 28px;color:#32271f!important}
+#root .cafe-workspace .form-wrapper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+#root .cafe-workspace .form-buttons{display:flex;gap:12px;justify-content:flex-end;margin-top:6px!important}
+#root .cafe-workspace button{font:500 11px 'Leaxie Sans',sans-serif;min-height:42px;padding:10px 15px;border:1px solid #d0c9b7;border-radius:5px;cursor:pointer;background:#f9f6ed;color:#514736;text-transform:none;letter-spacing:0;box-shadow:none}
+#root .cafe-workspace button:is(.btn-primary,.btn-submit,.btn-preparing,.btn-ready,.btn-complete,.btn-verify){background:#48513d;color:#fffaf0;border-color:#48513d;width:auto}
+#root .cafe-workspace button:is(.btn-danger,.btn-delete,.btn-reject){background:#f6e8e0;color:#913f33;border-color:#e4c5b7}
+#root .cafe-workspace button:hover:not(:disabled){filter:brightness(.95);box-shadow:0 3px 10px #32271f12}#root .cafe-workspace button:disabled{opacity:.55;cursor:not-allowed}
+#root .cafe-workspace .table-responsive{overflow:auto;max-width:100%;border:1px solid #dedacf!important;border-radius:6px;background:#fffef9!important}
+#root .cafe-workspace .admin-table{width:100%;min-width:580px;border-collapse:collapse;background:transparent!important;border:0!important;color:#32271f!important}
+#root .cafe-workspace .admin-table :is(th,td){text-align:left;padding:14px 16px;border:0!important;border-bottom:1px solid #e9e5db!important;background:transparent!important;font-size:12px;color:#4c4438!important;vertical-align:middle}
+#root .cafe-workspace .admin-table th{background:#eceee1!important;font-weight:500;font-size:10px;letter-spacing:.04em;text-transform:none}
+#root .cafe-workspace .admin-table tr:last-child td{border-bottom:0!important}#root .cafe-workspace .admin-table tbody tr:hover{background:#f1f2e8}
+#root .cafe-workspace .table-actions{display:flex;gap:7px}#root .office-product-name{display:flex;gap:12px;align-items:center}#root .office-product-name img{object-fit:cover;border-radius:5px}
+#root .cafe-workspace .staff-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px}#root .cafe-workspace .staff-form{padding:20px;background:#f1f1e8;border-radius:6px}
+#root .cafe-workspace .staff-list{min-width:0;overflow:auto}
+#root .office-filter-bar,#root .cafe-workspace .admin-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:24px;background:#fcfaf5;padding:18px;border:1px solid #dedacf;border-radius:7px}
+#root .office-filter-bar>label:last-child{font-size:11px;min-height:44px}#root .office-filter-bar input[type=checkbox]{accent-color:#48513d}
+#root .cafe-workspace .orders-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#root .cafe-workspace .order-card{background:#fcfaf5!important;color:#32271f!important;border:1px solid #dedacf!important;border-radius:8px!important;box-shadow:none!important;padding:22px!important;min-width:0}
+#root .cafe-workspace .order-header{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid #e4dfd3;padding-bottom:17px;margin-bottom:17px;flex-wrap:wrap}
+#root .cafe-workspace .order-card :is(h3,h4){font:500 13px 'Leaxie Sans',sans-serif;color:#32271f!important;margin:0;overflow-wrap:anywhere}
+#root .cafe-workspace .order-card h4 small{display:block;margin:8px 0 18px;font-size:10px;font-weight:400}
+#root .cafe-workspace .order-card p{font-size:12px;color:#63594b!important;line-height:1.9;overflow-wrap:anywhere}#root .cafe-workspace .order-card strong{font-weight:500;color:#3b342b}
+#root .cafe-workspace .order-card :is(small,.order-body>div[style]){color:#817466!important;line-height:1.8}
+#root .cafe-workspace .order-status{font-size:10px!important;font-weight:500!important;background:#e6e9d8!important;color:#48513d!important;border-radius:20px!important;padding:7px 10px!important;white-space:nowrap}
+#root .cafe-workspace .order-status[data-status=Pending]{background:#f1e5cb!important;color:#856220!important}#root .cafe-workspace .order-status[data-status=Cancelled]{background:#f5e3dc!important;color:#913f33!important}
+#root .cafe-workspace .order-items{background:#f1f1e8;padding:12px 14px;border-radius:5px;font-size:12px;line-height:1.9;margin:18px 0}
+#root .cafe-workspace .order-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid #e4dfd3;padding-top:16px;margin-top:18px}#root .cafe-workspace .order-actions>div{margin-left:0!important}
+#root .office-empty{padding:40px;text-align:center;grid-column:1/-1;border:1px dashed #cfcab9;border-radius:8px;color:#756c60;font-size:12px}#root .office-empty h2{font-size:25px}
+#root .office-error{color:#913f33;background:#f5e3dc;padding:16px;border-radius:5px}
+#root .cafe-workspace .modal-overlay{position:fixed;inset:0;z-index:2000;background:#201d18b8;display:grid;place-items:center;padding:24px}
+#root .cafe-workspace .modal-proof{max-width:700px;max-height:85dvh;overflow:auto;background:#faf7f0;border-radius:8px;padding:18px}#root .cafe-workspace .modal-proof img{display:block;max-width:100%;margin-top:50px}
+#root .checkout-modern{padding:30px 0 65px;background:transparent;min-height:0}
+#root .checkout-modern .checkout-form{padding:0!important;background:transparent!important;border:0!important;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:35px;align-items:start;box-shadow:none;color:#32271f!important}
+#root .checkout-step{padding:30px;background:#fffdf7;border:1px solid #dedacf;border-radius:7px;margin-bottom:22px}#root .checkout-step h2{font:30px 'Leaxie Serif',serif;margin:10px 0 26px;color:#32271f}
+#root .checkout-modern .form-group{display:flex;flex-direction:column;gap:9px;margin:20px 0}
+#root .checkout-modern .form-group label{font:500 12px 'Leaxie Sans',sans-serif;color:#574e41!important;text-transform:none;letter-spacing:0}
+#root .checkout-modern :is(input:not([type=radio]),select,textarea){background:#faf8f1!important;color:#32271f!important;border:1px solid #d4cfc0!important;padding:13px 12px;border-radius:5px;min-height:46px;width:100%;font:13px 'Leaxie Sans',sans-serif;box-sizing:border-box}
+#root .checkout-modern textarea{min-height:95px;resize:vertical}#root .checkout-modern input[type=file]{font-size:11px}
+#root .checkout-choice{margin:15px 0 24px;border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}#root .checkout-choice legend{font-size:12px;margin-bottom:12px;color:#574e41}
+#root .checkout-choice label{display:flex;align-items:center;gap:9px;border:1px solid #d4cfc0;border-radius:5px;padding:14px 16px;min-height:48px;font-size:12px;cursor:pointer;background:#faf8f1;flex:1;white-space:nowrap}
+#root .checkout-choice label.is-selected{border-color:#697653;background:#e9eddf;color:#3c4931}#root .checkout-choice input{accent-color:#48513d}
+#root .checkout-address-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}#root .checkout-address-grid select{max-width:100%;text-overflow:ellipsis}
+#root .checkout-shipping{background:#eef0e5;padding:20px;border-radius:6px;margin:22px 0;font-size:12px;line-height:1.8;color:#5e6551}#root .checkout-shipping strong{color:#3c4931;font-size:14px}#root .checkout-quote{margin-top:20px;padding-top:16px;border-top:1px solid #d1d8c1}
+#root .checkout-bank{border:1px solid #dec7b9;border-left:3px solid #bf3d36;padding:24px;border-radius:5px;background:#fbf5ef}#root .checkout-bank>span{font-size:11px;letter-spacing:.12em;color:#a83a32}#root .checkout-bank h3{font:500 17px 'Leaxie Sans',sans-serif;letter-spacing:.05em;color:#32271f;margin:14px 0}
+#root .checkout-bank-account{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}#root .checkout-bank-account strong{font-size:26px;letter-spacing:.04em;font-variant-numeric:tabular-nums}#root .checkout-bank-account button{border:1px solid #bca79a;background:#fff9f2;color:#624737;padding:10px 13px;min-height:42px;border-radius:4px;cursor:pointer}
+#root .checkout-bank p,#root .checkout-payment-note{font-size:12px;line-height:1.85;color:#746355}
+#root .checkout-summary{position:sticky;top:155px;padding:26px;background:#eeeee3;border-radius:7px;min-width:0}#root .checkout-summary h2{font:27px 'Leaxie Serif',serif;color:#32271f;margin:10px 0 25px}
+#root .checkout-summary-items>div,#root .checkout-summary-row,#root .checkout-total{display:flex;justify-content:space-between;gap:16px;font-size:12px;line-height:1.8;margin-bottom:17px;color:#5d5548}#root .checkout-summary-items>div>span{overflow-wrap:anywhere;min-width:0}#root .checkout-summary strong{font-weight:500;white-space:nowrap}
+#root .checkout-summary-items{border-bottom:1px solid #d1d0c2;margin-bottom:22px}#root .checkout-total{border-top:1px solid #d1d0c2;padding-top:22px;margin:22px 0;font-size:17px;color:#3c4931}#root .checkout-summary>.cafe-button{width:100%}#root .checkout-summary>.cafe-button:disabled{opacity:.5;cursor:not-allowed}#root .checkout-summary>.cafe-underlink{display:flex;justify-content:center;text-align:center;margin-top:12px}
+#root .checkout-summary-note{font-size:10px;line-height:1.8;color:#817466;margin-top:22px}#root .checkout-error,#root .checkout-alert{color:#8f332c!important;background:#f7e4dc;padding:13px;border-radius:4px;font-size:12px;line-height:1.7}#root .checkout-empty{text-align:center;padding:65px 24px}#root .checkout-empty h2{font:35px 'Leaxie Serif',serif}#root .checkout-empty p{font-size:13px;color:#756c60;margin-bottom:28px}
+html[lang=vi] #root .cafe-site :is(h1,h2,h3){font-family:'Leaxie Serif',serif;letter-spacing:-.025em}html[lang=vi] #root .cafe-hero h1{font-size:clamp(44px,5.4vw,76px)}html[lang=vi] #root .cafe-kicker{letter-spacing:.09em}
+@media(max-width:1200px){#root .office-layout{grid-template-columns:200px minmax(0,1fr)}#root .cafe-workspace .cafe-main{padding:24px}#root .cafe-workspace .orders-list{grid-template-columns:1fr}#root .cafe-workspace .sidebar-top{display:none}#root .office-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#root .cafe-workspace .form-wrapper{grid-template-columns:1fr 1fr}#root .cafe-workspace .staff-grid{grid-template-columns:1fr}#root .checkout-modern .checkout-form{grid-template-columns:minmax(0,1fr) 290px;gap:24px}#root .checkout-payment{flex-direction:column}}
+@media(max-width:900px){#root .office-layout{grid-template-columns:1fr}#root .office-sidebar{position:static;height:auto;padding:18px 24px;border-right:0;border-bottom:1px solid #e2ddd1}#root .office-sidebar>.cafe-kicker,#root .office-profile,#root .office-sidebar-note{display:none}#root .office-sidebar nav{flex-direction:row;flex-wrap:wrap;gap:5px}#root .office-sidebar nav a{padding:11px 12px;font-size:11px}#root .checkout-modern .checkout-form{grid-template-columns:1fr}#root .checkout-summary{position:static}#root .checkout-main-fields{min-width:0}}
+@media(max-width:600px){#root .cafe-workspace .cafe-main{padding:22px 14px}#root .office-sidebar{padding:12px}#root .cafe-workspace :is(.dashboard-header,.office-header){align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:22px}#root .cafe-workspace .mainpanel>.admin-section,#root .cafe-workspace #team .admin-section{padding:18px}#root .cafe-workspace .stats-vertical{gap:8px}#root .cafe-workspace .stat-card{padding:15px 12px!important}#root .cafe-workspace .stat-card :is(strong,.stat-value){font-size:19px}#root .cafe-workspace .stat-card :is(p,.stat-label){font-size:10px}#root .cafe-workspace .form-wrapper{grid-template-columns:1fr}#root .cafe-workspace .product-form{padding:18px!important}#root .office-section-title{align-items:stretch}#root .office-search{width:100%}#root .office-filter-bar{align-items:stretch}#root .office-filter-bar select{flex:1;min-width:0}#root .cafe-workspace .order-card{padding:18px!important}#root .cafe-workspace .order-actions>button{flex:1;min-width:120px}#root .checkout-modern{padding:22px 0 40px}#root .checkout-step{padding:22px 17px}#root .checkout-step h2{font-size:26px}#root .checkout-address-grid{grid-template-columns:1fr;gap:0}#root .checkout-choice{gap:8px}#root .checkout-choice label{padding:13px 10px;font-size:11px}#root .checkout-bank{padding:20px 15px}#root .checkout-bank-account strong{font-size:23px}#root .checkout-summary{padding:24px 20px}#root .cafe-nav-actions{gap:9px}#root .cafe-wordmark{font-size:33px}#root .cafe-language select{min-height:38px;padding:4px}html[lang=vi] #root .cafe-hero h1{font-size:clamp(43px,10vw,64px)}}
+@media(max-width:760px){#root .cafe-workspace .cafe-menu-toggle{display:none}#root .cafe-workspace .cafe-wordmark>span{display:none}#root .cafe-workspace .cafe-nav-actions{gap:10px}#root .cafe-workspace .cafe-text-button{font-size:11px;padding:10px}}
+#root .cafe-workspace dialog.office-proof{border:1px solid #ddd4c2;width:min(700px,calc(100vw - 32px));padding:20px;color:#32271f;overscroll-behavior:contain}
+#root .cafe-workspace dialog.office-proof::backdrop{background:#201d18b8}
+
+#root .checkout-bank-qr{margin:24px 0;padding:22px 14px;background:#fffdf9;border:1px solid #e4d9cb;border-radius:6px;text-align:center}
+#root .checkout-bank-qr h4{margin:0 0 18px;font:500 15px 'Leaxie Sans',sans-serif;color:#49392c}
+#root .checkout-qr-image{display:inline-block;background:white;border-radius:5px;max-width:100%;line-height:0}
+#root .checkout-qr-image svg{display:block;max-width:100%;height:auto}
+#root .checkout-qr-amount{display:block;font:600 23px 'Leaxie Sans',sans-serif;color:#3d4933;margin-top:15px}
+#root .checkout-bank-qr .checkout-qr-reference{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 18px}
+#root .checkout-qr-reference code{font-size:13px;letter-spacing:.04em;overflow-wrap:anywhere}
+#root .checkout-bank-qr small{display:block;font-size:11px;line-height:1.9;color:#756758;max-width:360px;margin:auto}
+#root .cafe-nav-actions .cafe-login-link{display:flex;white-space:nowrap}
+@media(max-width:760px){#root .cafe-nav-actions .cafe-login-link{font-size:11px;padding-block:10px;gap:0}#root .cafe-login-link svg{display:none}#root .cafe-nav{padding-inline:16px}#root .cafe-nav-actions{gap:8px}}
+@media(max-width:360px){#root .cafe-wordmark{font-size:29px}#root .cafe-wordmark>span{font-size:5px;letter-spacing:.8px}#root .cafe-nav-actions{gap:6px}#root .cafe-menu-toggle{width:34px}#root .cafe-bag{gap:4px}}

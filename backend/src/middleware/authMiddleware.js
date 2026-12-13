@@ -14,7 +14,7 @@ const authMiddleware = async (req, res, next) => {
     // Check if user exists in Supabase
     const { data: user, error } = await supabase
       .from('users')
-      .select('*')
+      .select('id,name,username,role')
       .eq('id', decoded.id)
       .single();
 

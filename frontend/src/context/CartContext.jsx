@@ -1,5 +1,6 @@
-import React, { createContext, useState } from 'react';
+import React, { createContext, useState, useEffect, useRef, useContext } from 'react';
 
+import {AuthContext} from './AuthContext';
 // Theme helper (exported for potential use in JSX styling)
 export const THEME = {
   gold: '#e8c97a',
@@ -10,6 +11,8 @@ export const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
+  const {user}=useContext(AuthContext);const previousCustomer=useRef(null);
+  useEffect(()=>{if(previousCustomer.current&&previousCustomer.current!==user?.id)setCart([]);previousCustomer.current=user?.id||null;},[user?.id]);
 
   const getStockFor = (product) => {
     return (
