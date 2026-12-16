@@ -26,4 +26,10 @@ After deployment check backend/database health, sign-in, registration, menu, upl
 
 Current validation is local Docker Compose syntax and existing build/backend tests; this configuration has not yet been run on your Dokploy server.
 
+### API connection refused / 502
+
+The frontend connects to the backend using the private network alias `leaxie-cafe-api`, rather than the generic name `backend` that may collide with another application on Dokploy's shared network. Nginx refreshes this alias through Docker DNS every 10 seconds, and Compose waits for backend health before starting the frontend. Keep the default Compose network for both services. After pulling this change, redeploy the Compose stack so the backend receives its alias and the frontend image receives the new Nginx configuration. A reload alone cannot install this change.
+
+To diagnose from the frontend terminal, run `wget -S -O - http://leaxie-cafe-api:5000/api/v1/products`. In the backend terminal, `hostname -i` shows its IPs and `node -e "fetch('http://127.0.0.1:5000/api/v1/products').then(r=>console.log(r.status)).catch(e=>console.error(e.message))"` tests the local API.
+
 References: https://docs.dokploy.com/docs/core/docker-compose and https://docs.dokploy.com/docs/core/docker-compose/domains

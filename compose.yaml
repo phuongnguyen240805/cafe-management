@@ -61,6 +61,10 @@ services:
       GHN_PACKAGE_HEIGHT_CM: ${GHN_PACKAGE_HEIGHT_CM:-20}
     volumes:
       - upload_data:/app/uploads
+    networks:
+      default:
+        aliases:
+          - leaxie-cafe-api
     depends_on:
       rest:
         condition: service_started
@@ -84,7 +88,7 @@ services:
       - "127.0.0.1:8080:80"
     depends_on:
       backend:
-        condition: service_started
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
