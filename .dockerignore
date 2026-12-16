@@ -8,3 +8,8 @@
 IMPORT-BATCH-*
 MERGE-TIMELINE-*
 PLAN-COMMITS.md
+
+# Local backups, disposable fixtures and generated artifacts
+tmp/
+temp/
+**/*.bak

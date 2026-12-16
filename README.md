@@ -275,3 +275,7 @@ Database có sẵn: áp dụng riêng migrations/007_vietnam_checkout.sql và mi
 ## Tài khoản khách hàng & Đơn mua
 
 Khách xem menu tự do, cần đăng ký/đăng nhập để đặt món. Mục Đơn mua chỉ hiển thị đơn của tài khoản hiện tại; API tra cứu và ảnh thanh toán đã chuyển sang kiểm tra quyền sở hữu. Đơn cũ chưa gắn tài khoản vẫn do Admin/Staff quản lý. Xem [hướng dẫn quyền riêng tư và migration](docs/customer-accounts.md).
+
+## Deploy Dokploy
+
+Dùng loại **Docker Compose**, nhánh `main`, đường dẫn **`./compose.dokploy.yaml`**. Gắn domain vào `frontend`, port `80`, HTTPS. Điền secret và `ALLOWED_ORIGINS` trong Environment. File `compose.yaml` tiếp tục dành cho local. Xem [hướng dẫn Dokploy](docs/deploy-dokploy.md).
